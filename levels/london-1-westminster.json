@@ -1,0 +1,31 @@
+{
+  "order": 1,
+  "name": "Westminster",
+  "payload": {
+    "shape": "cube",
+    "title": "Westminster",
+    "slot": [
+      0,
+      0
+    ],
+    "seed": 71,
+    "waves": [
+      [
+        "T",
+        "F",
+        "R"
+      ],
+      [
+        "B",
+        "L",
+        "D"
+      ]
+    ],
+    "mix": [
+      1,
+      1
+    ],
+    "prompt": "A new city! The river runs through it.",
+    "sceneFile": "london-westminster.scene.json"
+  }
+}

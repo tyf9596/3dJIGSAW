@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3D Jigsaw — logic tests</title>
+<link rel="icon" href="data:,">
+<script type="importmap">
+{ "imports": { "vitest": "./tests/vitest-shim.js" } }
+</script>
+<style>
+  body { font: 14px/1.5 ui-monospace, Consolas, monospace; margin: 24px; background: #fbf6ee; color: #3d2b3f; }
+  h1 { font-size: 16px; }
+  .ok { color: #2d8a4e; }
+  .bad { color: #c8372d; }
+</style>
+</head>
+<body>
+<h1 id="summary">running…</h1>
+<div id="list"></div>
+<script type="module">
+  import { report } from 'vitest';
+  const summary = document.getElementById('summary');
+  const list = document.getElementById('list');
+  try {
+    await import('./src/logic/jigsaw.test.js');
+    await import('./src/logic/cube.test.js');
+    await import('./src/logic/chunks.test.js');
+    const results = report();
+    const failed = results.filter((r) => !r.ok);
+    summary.textContent = `${results.length - failed.length} passed, ${failed.length} failed`;
+    summary.className = failed.length ? 'bad' : 'ok';
+    for (const r of results) {
+      const row = document.createElement('div');
+      row.className = r.ok ? 'ok' : 'bad';
+      row.textContent = `${r.ok ? 'PASS' : 'FAIL'}  ${r.title}${r.ok ? '' : ' — ' + r.message}`;
+      list.append(row);
+    }
+    window.testResults = { passed: results.length - failed.length, failed: failed.length, failures: failed };
+  } catch (error) {
+    summary.textContent = 'could not load the tests: ' + error.message;
+    summary.className = 'bad';
+    window.testResults = { passed: 0, failed: 1, failures: [{ title: 'load', message: error.message }] };
+  }
+</script>
+</body>
+</html>

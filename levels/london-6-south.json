@@ -1,0 +1,28 @@
+{
+  "order": 6,
+  "name": "South of the River",
+  "payload": {
+    "shape": "cube",
+    "title": "South of the River",
+    "slot": [
+      -1,
+      3
+    ],
+    "seed": 127,
+    "waves": [
+      [
+        "T",
+        "F",
+        "B",
+        "L",
+        "R",
+        "D"
+      ]
+    ],
+    "mix": [
+      8
+    ],
+    "prompt": "Palaces, glasshouses and dinosaurs.",
+    "sceneFile": "london-south.scene.json"
+  }
+}

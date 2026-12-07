@@ -1,0 +1,100 @@
+/* Dev-only chrome: the game's dev drawer and the Level Editor panel. */
+.dev-drawer, .panel {
+  --ink: #3d2b40;
+  --line: #e4d8e2;
+  font: 13px/1.4 system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.dev-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 20; pointer-events: none; }
+.dev-toggle {
+  position: absolute; top: 46%; right: 0; pointer-events: auto;
+  padding: 10px 6px; border: 0; border-radius: 8px 0 0 8px; background: #3d2b40; color: #fff;
+  font: 700 11px/1 system-ui, sans-serif; letter-spacing: 0.1em; writing-mode: vertical-rl; cursor: pointer; opacity: 0.7;
+}
+.dev-drawer.open .dev-toggle { right: 280px; opacity: 1; }
+.dev-body {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 280px; box-sizing: border-box; padding: 12px 14px 24px;
+  overflow-y: auto; background: #fffaf3; box-shadow: -8px 0 30px rgba(40, 20, 50, 0.25);
+  transform: translateX(100%); transition: transform 0.2s; pointer-events: auto;
+}
+.dev-drawer.open .dev-body { transform: none; }
+
+.dev-drawer h3, .panel h3 {
+  margin: 16px 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8a6f8e;
+}
+.dev-drawer h3:first-child, .panel h3:first-child { margin-top: 0; }
+
+.ctl { display: grid; grid-template-columns: 104px 1fr 34px; align-items: center; gap: 8px; min-height: 28px; }
+.ctl-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ctl-value { text-align: right; font-variant-numeric: tabular-nums; color: #8a6f8e; }
+.ctl input[type='range'] { width: 100%; min-width: 0; margin: 0; accent-color: #ff6b57; }
+.ctl input[type='text'], .ctl select, .ctl input[type='number'] { grid-column: 2 / 4; }
+.ctl input[type='checkbox'] { justify-self: start; accent-color: #ff6b57; }
+.ctl input[type='color'] { width: 44px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: none; }
+
+.dev-drawer input[type='text'], .dev-drawer input[type='number'], .dev-drawer select,
+.panel input[type='text'], .panel input[type='number'], .panel select, .panel textarea {
+  box-sizing: border-box; width: 100%; min-width: 0; height: 28px; padding: 3px 8px;
+  border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--ink); font: inherit;
+  -webkit-user-select: text; user-select: text;
+}
+.panel textarea { height: 52px; resize: vertical; }
+
+.mini {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 28px; padding: 4px 10px;
+  border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--ink); font: inherit; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+}
+.mini:hover { background: #fff1ec; border-color: #ffb9ad; }
+.mini.primary { background: #ff6b57; border-color: #ff6b57; color: #fff; }
+.mini.primary:hover { background: #f25a47; }
+.mini.danger { color: #c8372d; }
+.mini:disabled { opacity: 0.45; cursor: default; }
+.ctl-list > .mini { margin-top: 8px; }
+
+.cheat { display: grid; grid-template-columns: 1fr 72px; gap: 8px; margin-bottom: 6px; }
+.cheat .mini { justify-content: flex-start; }
+.dev-body > a.mini { margin-top: 10px; }
+
+/* ---------- Level Editor ---------- */
+body.editor { display: grid; grid-template-columns: minmax(0, 1fr) 340px; height: 100%; background: #2b1d33; }
+body.editor #stage { min-width: 0; }
+.panel {
+  box-sizing: border-box; height: 100%; overflow-y: auto; padding: 14px 16px 28px; background: #fffaf3;
+  border-left: 1px solid #d9c9d6;
+}
+.panel .row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 8px; min-height: 30px; margin-bottom: 4px; }
+.panel .row.wide { grid-template-columns: 96px 1fr auto; }
+.panel .row > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.panel .row input[type='range'] { width: 100%; min-width: 0; margin: 0; accent-color: #ff6b57; }
+.panel .row.slider { grid-template-columns: 96px 1fr 40px; }
+.panel .row.slider output { text-align: right; font-variant-numeric: tabular-nums; color: #8a6f8e; }
+.panel .bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.panel .bar .mini { flex: 1 1 auto; }
+
+.palette { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-bottom: 6px; }
+.tool {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; box-sizing: border-box;
+  min-height: 44px; padding: 5px 2px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink);
+  font: inherit; font-size: 11px; line-height: 1.15; text-align: center; cursor: pointer; overflow-wrap: anywhere;
+}
+.tool:hover { background: #fff1ec; }
+.tool.active { border-color: #ff6b57; background: #ffe6e0; box-shadow: inset 0 0 0 1px #ff6b57; font-weight: 700; }
+.tool .swatch { width: 22px; height: 14px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, 0.15); }
+.group-label { margin: 8px 0 4px; font-size: 11px; color: #8a6f8e; }
+
+.empty { padding: 10px 12px; border: 1px dashed var(--line); border-radius: 8px; color: #8a6f8e; }
+.warnings { margin: 0; padding: 0; list-style: none; }
+.warnings li { margin-bottom: 4px; padding: 6px 10px; border-radius: 7px; background: #fff0c9; color: #7a5200; }
+.warnings li.ok { background: #e2f6e6; color: #256b3b; }
+.toggle { display: flex; align-items: center; gap: 8px; min-height: 30px; cursor: pointer; }
+.toggle input { accent-color: #ff6b57; }
+.note { margin: 6px 0 0; font-size: 12px; color: #8a6f8e; -webkit-user-select: text; user-select: text; }
+
+@media (max-width: 760px) {
+  body.editor { grid-template-columns: 1fr; grid-template-rows: 46% 54%; }
+  .panel { border-left: 0; border-top: 1px solid #d9c9d6; }
+}

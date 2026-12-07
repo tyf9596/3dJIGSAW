@@ -1,0 +1,12 @@
+{
+  "background": "sunset",
+  "cameraPitch": 50,
+  "cameraZoom": 1,
+  "orbitRange": 45,
+  "cameraSpringBack": true,
+  "grassColor": "#62d24a",
+  "waterColor": "#2fb4ee",
+  "dirtColor": "#b57a4a",
+  "winTitle": "AMAZING!",
+  "loseTitle": ""
+}

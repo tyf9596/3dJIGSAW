@@ -1,0 +1,35 @@
+# One picture per line: file name | prompt. Every prompt was followed by:
+# 35mm travel photography, natural colours, crisp detail, no text, no watermark, no border, no frame
+# Made at 4:3 with the nano-banana skill, then cut to 960 x 330 around the subject (assets/cards).
+louvre|Photograph of the Louvre in Paris: the glass pyramid in the palace courtyard at golden hour, warm low sun, long shadows, a few tiny distant visitors
+eiffel|Photograph of the Eiffel Tower in Paris seen from the Champ de Mars lawn on a clear spring morning, blue sky, pink blossom branches at one edge of the frame
+notredame|Photograph of Notre-Dame cathedral in Paris seen across the Seine from the quay in soft morning light, a stone bridge at one side, calm water
+montmartre|Photograph of a cobbled street on the hill of Montmartre in Paris, a painter's easel with a canvas standing on the pavement, a red windmill in the background, warm afternoon light
+arc|Photograph of the Arc de Triomphe in Paris at blue hour, seen along the avenue, soft light trails of traffic around it, deep blue sky
+breakfast|Photograph of a golden croissant and a cup of cafe creme on a small round marble cafe table on a Paris terrace, a red checked napkin, morning light, shallow depth of field
+bastille|Photograph of the July Column on the Place de la Bastille in Paris, a tall green bronze column with a small golden winged figure on top, blue sky, the busy round square around it
+pompidou|Photograph of the Centre Pompidou in Paris, its facade of coloured pipes and the glass escalator tube climbing across it, the sloping plaza in front, late afternoon light
+latin|Photograph of old books stacked on wooden tables outside a small bookshop in a narrow cobbled street of the Latin Quarter in Paris, warm evening light, no readable signs
+garedelyon|Photograph of the tall clock tower of the Gare de Lyon railway station in Paris, pale stone, big clock faces, late afternoon light, blue sky
+bercy|Photograph of a bottle of red wine, a filled glass, a wedge of cheese, a bunch of grapes and a baguette standing on an old oak wine barrel in a paved courtyard of stone wine warehouses in Paris, warm light
+vincennes|Photograph of the medieval keep and stone walls of the Chateau de Vincennes near Paris, a tall square tower with corner turrets, a dry moat, blue sky with a few clouds
+defense|Photograph of the Grande Arche and the glass towers of La Defense near Paris at sunset, the great hollow white cube seen along the esplanade, warm reflections
+longchamp|Photograph of racehorses galloping on the turf at a racecourse on the edge of Paris, bright jockey silks, a white grandstand behind, a spring day, motion in the hooves
+jatte|Photograph of the tree-lined bank of the river Seine at the Ile de la Jatte near Paris, moored rowing boats, dappled Sunday afternoon light on the water
+couture|Photograph of a Paris couture workshop: a dressmaker form wearing a red ball gown, scissors, spools of thread and a yellow tape measure on the work table, soft window light
+boulogne|Photograph of a lake in the Bois de Boulogne in Paris with rowing boats and a small wooden chalet on an island, tall trees around, calm green water, summer light
+clay|Photograph of a red clay tennis court seen from low at the net, white lines, a tennis racket and three yellow balls lying on the clay, empty green stands behind, bright spring light
+luxembourg|Photograph of small wooden toy sailboats with coloured sails on the round pond of the Luxembourg Garden in Paris, the palace behind, green metal chairs, sunny day
+cygnes|Photograph of the small Statue of Liberty on the narrow Ile aux Cygnes in the river Seine in Paris, a bridge beside it and the Eiffel Tower in the distance, soft evening light
+citroen|Photograph of a large white tethered helium balloon rising above the lawns and the tall glass greenhouses of the Parc Andre-Citroen in Paris, blue sky
+patisserie|Photograph of a pyramid of pastel macarons on a white cake stand in the window of a Paris pastry shop, chocolate eclairs and strawberry tarts beside it, soft daylight
+observatory|Photograph of the Paris Observatory, a pale classical stone building with a white dome on its roof, seen from its garden, clear evening sky
+petanque|Photograph of three steel petanque boules and a small wooden jack on a gravel court under plane trees in a Paris park, long late afternoon shadows, no people
+villette|Photograph of the mirrored geodesic sphere at the Parc de la Villette in Paris reflecting the sky and clouds, a bright red steel pavilion beside it, the canal in front
+bleus|Photograph of a big football stadium on a match night seen from high in the stands, the bright green pitch under floodlights, a crowd waving blue white and red flags, no logos, no readable text
+chaumont|Photograph of the small round stone temple on top of the cliff in the Parc des Buttes-Chaumont in Paris, the lake below and a suspension footbridge, green trees, soft light
+fleamarket|Photograph of a stall at a Paris flea market: a brass gramophone with a big horn, gilt picture frames, old clocks and blue and white vases, striped awnings above
+canal|Photograph of an arched iron footbridge over the Canal Saint-Martin in Paris, tree-lined quays, a lock gate, calm green water with reflections, morning light
+cinema|Photograph of a vintage hand-cranked film camera on a wooden tripod standing in a small old cinema with rows of red velvet seats, a beam of projector light in the dark
+concorde|Photograph of the Place de la Concorde in Paris: the tall Egyptian obelisk with its gilded tip in the middle of the wide square, one of the two ornate fountains beside it, a big white Ferris wheel in the background, clear late afternoon light
+jardin|Photograph of the Jardin des Plantes in Paris: long formal flower beds in full bloom with pink, yellow and violet flowers along a gravel alley, a large white iron-and-glass greenhouse behind them, plane trees, bright spring light

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>prop viewer</title>
+<link rel="icon" href="data:,">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<style>
+  html, body { margin: 0; background: #cfe6f2; font: 14px/1.4 system-ui, sans-serif; color: #3d2b35; }
+  canvas { display: block; max-width: 100vmin; height: auto; }
+  #note { padding: 8px 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<canvas id="sheet"></canvas>
+<div id="note">building…</div>
+<script type="module" src="src/dev/viewer.js"></script>
+</body>
+</html>

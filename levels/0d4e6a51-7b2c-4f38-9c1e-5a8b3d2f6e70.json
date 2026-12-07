@@ -1,0 +1,14 @@
+{
+  "order": 1,
+  "name": "Heart of Paris",
+  "payload": {
+    "shape": "cube",
+    "title": "The heart of Paris",
+    "slot": [0, 0],
+    "seed": 4,
+    "waves": [["T", "F"], ["R", "B"], ["L", "D"]],
+    "mix": [0, 0, 0],
+    "prompt": "Two faces at a time. Turn the cube!",
+    "sceneFile": "paris-cube.scene.json"
+  }
+}

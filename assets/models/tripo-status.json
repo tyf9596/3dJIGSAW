@@ -1,0 +1,47 @@
+{
+  "eiffel": {
+    "status": "success",
+    "started": "2026-11-26T11:20:05.521Z",
+    "task_id": "20c8ae73-1ed5-433e-ad23-cdf3871fbce6",
+    "progress": 100,
+    "file": "eiffel.glb",
+    "bytes": 1825228,
+    "finished": "2026-11-26T11:22:11.251Z"
+  },
+  "louvre": {
+    "status": "success",
+    "started": "2026-11-26T11:20:05.576Z",
+    "task_id": "a2cdabfe-57d3-4744-acb2-ded34a3b37c7",
+    "progress": 100,
+    "file": "louvre.glb",
+    "bytes": 1888452,
+    "finished": "2026-11-26T11:21:43.915Z"
+  },
+  "arc": {
+    "status": "success",
+    "started": "2026-11-26T11:20:05.577Z",
+    "task_id": "3f61eace-ca55-4d9f-bab4-b5f23d29f4da",
+    "progress": 100,
+    "file": "arc.glb",
+    "bytes": 1228408,
+    "finished": "2026-11-26T11:21:59.620Z"
+  },
+  "notredame": {
+    "status": "success",
+    "started": "2026-11-26T11:20:05.578Z",
+    "task_id": "8427ee58-eadf-4739-b6c6-adef3f1a3a94",
+    "progress": 100,
+    "file": "notredame.glb",
+    "bytes": 1783740,
+    "finished": "2026-11-26T11:22:20.943Z"
+  },
+  "haussmann": {
+    "status": "success",
+    "started": "2026-11-26T11:20:05.578Z",
+    "task_id": "75bd656c-55a0-40a4-8947-b9bffe659ff5",
+    "progress": 100,
+    "file": "haussmann.glb",
+    "bytes": 1581352,
+    "finished": "2026-11-26T11:21:17.313Z"
+  }
+}

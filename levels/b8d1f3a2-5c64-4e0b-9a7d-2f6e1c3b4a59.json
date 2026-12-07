@@ -1,0 +1,90 @@
+{
+  "order": 1,
+  "name": "Paris",
+  "payload": {
+    "cols": 3, "rows": 3, "shuffleSwaps": 8, "seed": 3, "maxMoves": 0,
+    "prompt": "Rebuild Paris along the Seine!",
+    "fixed": [4, 6],
+    "tiles": [
+      { "ground": "water", "props": [] }, { "ground": "water", "props": [] }, { "ground": "water", "props": [] },
+      { "ground": "water", "props": [] }, { "ground": "water", "props": [] }, { "ground": "water", "props": [] },
+      { "ground": "water", "props": [] }, { "ground": "water", "props": [] }, { "ground": "water", "props": [] }
+    ],
+    "scene": [
+      { "kind": "banks", "x": 0, "z": 0, "rotation": 0, "args": { "centre": [[-0.5, 2.0], [0.0, 2.0], [0.5, 1.99], [1.0, 1.93], [1.5, 1.68], [2.0, 1.42], [2.5, 1.32], [3.0, 1.3], [3.5, 1.3]], "half": 0.25, "ledge": 0.05, "bounds": [-0.5, -0.5, 3.5, 3.5] } },
+
+      { "kind": "disc", "x": 0.5, "z": 0.5, "rotation": 0, "args": { "r": 0.34, "color": "#f8eed9", "h": 0.004 } },
+      { "kind": "disc", "x": 0.5, "z": 0.5, "rotation": 0, "args": { "r": 0.22, "color": "#e4d2b2", "h": 0.003, "y": 0.004 } },
+      { "kind": "strip", "x": 0, "z": 0, "rotation": 0, "args": { "points": [[0.5, 0.5], [1.56, 0.5]], "width": 0.13, "color": "#d2c5ac" } },
+      { "kind": "strip", "x": 0, "z": 0, "rotation": 0, "args": { "points": [[0.5, 0.5], [0.45, 1.0], [0.45, 1.74]], "width": 0.12, "color": "#d2c5ac" } },
+      { "kind": "disc", "x": 1.18, "z": 0.5, "rotation": 0, "args": { "r": 0.13, "color": "#f8eed9", "h": 0.004, "y": 0.005 } },
+      { "kind": "strip", "x": 0, "z": 0, "rotation": 0, "args": { "points": [[3.3, 0.935], [1.62, 0.935]], "width": 0.08, "color": "#d2c5ac" } },
+      { "kind": "strip", "x": 0, "z": 0, "rotation": 0, "args": { "points": [[0.45, 2.28], [0.45, 2.44], [0.68, 2.62]], "width": 0.11, "color": "#d2c5ac" } },
+      { "kind": "patch", "x": 0, "z": 0, "rotation": 0, "args": { "points": [[0.63, 2.27], [1.37, 2.27], [1.37, 2.97], [0.63, 2.97]], "color": "#f8eed9", "h": 0.006 } },
+      { "kind": "patch", "x": 0, "z": 0, "rotation": 0, "args": { "points": [[1.44, 2.44], [2.26, 2.44], [2.26, 2.84], [1.44, 2.84]], "color": "#93d36e", "h": 0.008 } },
+      { "kind": "strip", "x": 0, "z": 0, "rotation": 0, "args": { "points": [[1.37, 2.64], [2.3, 2.64]], "width": 0.07, "color": "#f8eed9", "h": 0.004, "y": 0.008 } },
+      { "kind": "patch", "x": 0, "z": 0, "rotation": 0, "args": { "points": [[1.06, 0.72], [1.52, 0.72], [1.52, 1.3], [1.06, 1.3]], "color": "#93d36e", "h": 0.008 } },
+      { "kind": "disc", "x": 1.29, "z": 1.0, "rotation": 0, "args": { "r": 0.17, "color": "#f8eed9", "h": 0.004, "y": 0.008 } },
+      { "kind": "patch", "x": 0, "z": 0, "rotation": 0, "args": { "points": [[0.62, 1.1], [0.95, 1.1], [0.95, 1.58], [0.62, 1.58]], "color": "#93d36e", "h": 0.008 } },
+      { "kind": "patch", "x": 0, "z": 0, "rotation": 0, "args": { "points": [[0.04, 2.8], [0.56, 2.8], [0.56, 2.96], [0.04, 2.96]], "color": "#93d36e", "h": 0.008 } },
+      { "kind": "disc", "x": 0.2, "z": 2.6, "rotation": 0, "args": { "r": 0.16, "color": "#f8eed9", "h": 0.004 } },
+
+      { "kind": "arc", "x": 0.5, "z": 0.5, "rotation": 0 },
+      { "kind": "haussmann", "x": 0.16, "z": 0.17, "rotation": 0, "scale": 0.85 },
+      { "kind": "haussmann", "x": 1.0, "z": 0.16, "rotation": 0 },
+      { "kind": "blossomTree", "x": 0.14, "z": 0.84, "rotation": 0 },
+      { "kind": "planeTree", "x": 0.84, "z": 0.84, "rotation": 40 },
+      { "kind": "planeTree", "x": 0.86, "z": 0.36, "rotation": 0, "scale": 0.9 },
+      { "kind": "streetLamp", "x": 0.14, "z": 0.5, "rotation": 90 },
+
+      { "kind": "obelisk", "x": 1.18, "z": 0.5, "rotation": 0 },
+      { "kind": "louvre", "x": 2.0, "z": 0.45, "rotation": 0 },
+      { "kind": "fountain", "x": 1.29, "z": 1.0, "rotation": 0, "scale": 0.8 },
+      { "kind": "topiary", "x": 1.13, "z": 0.8, "rotation": 0 },
+      { "kind": "topiary", "x": 1.45, "z": 0.8, "rotation": 0 },
+      { "kind": "topiary", "x": 1.13, "z": 1.22, "rotation": 0 },
+      { "kind": "topiary", "x": 1.45, "z": 1.22, "rotation": 0 },
+      { "kind": "planeTree", "x": 2.84, "z": 0.3, "rotation": 0 },
+      { "kind": "blossomTree", "x": 2.84, "z": 0.62, "rotation": 60 },
+      { "kind": "streetLamp", "x": 2.78, "z": 0.86, "rotation": 0 },
+
+      { "kind": "balloon", "x": 0.2, "z": 1.3, "rotation": 0 },
+      { "kind": "planeTree", "x": 0.28, "z": 1.14, "rotation": 0 },
+      { "kind": "planeTree", "x": 0.28, "z": 1.46, "rotation": 70 },
+      { "kind": "blossomTree", "x": 0.78, "z": 1.34, "rotation": 0, "scale": 1.1 },
+      { "kind": "streetLamp", "x": 0.62, "z": 1.66, "rotation": 0 },
+      { "kind": "cafe", "x": 0.18, "z": 1.64, "rotation": 0 },
+      { "kind": "stoneBridge", "x": 0.45, "z": 1.99, "rotation": 90 },
+
+      { "kind": "boat", "x": 2.0, "z": 1.42, "rotation": 207, "scale": 1.15 },
+      { "kind": "planeTree", "x": 1.86, "z": 1.1, "rotation": 0, "scale": 0.9 },
+      { "kind": "bookstalls", "x": 1.68, "z": 1.87, "rotation": 26 },
+      { "kind": "planeTree", "x": 1.84, "z": 1.9, "rotation": 30 },
+      { "kind": "streetLamp", "x": 1.5, "z": 1.94, "rotation": 0 },
+
+      { "kind": "stoneBridge", "x": 2.45, "z": 1.33, "rotation": 282 },
+      { "kind": "haussmann", "x": 2.56, "z": 2.0, "rotation": 0 },
+      { "kind": "planeTree", "x": 2.14, "z": 1.8, "rotation": 0 },
+      { "kind": "cafe", "x": 2.16, "z": 1.9, "rotation": 0 },
+      { "kind": "blossomTree", "x": 2.9, "z": 1.72, "rotation": 0, "scale": 0.9 },
+      { "kind": "streetLamp", "x": 2.82, "z": 1.02, "rotation": 0, "scale": 0.8 },
+
+      { "kind": "eiffel", "x": 1.0, "z": 2.62, "rotation": 0 },
+      { "kind": "carousel", "x": 0.2, "z": 2.6, "rotation": 0 },
+      { "kind": "planeTree", "x": 0.14, "z": 2.38, "rotation": 0 },
+      { "kind": "streetLamp", "x": 0.62, "z": 2.36, "rotation": 0 },
+      { "kind": "blossomTree", "x": 0.42, "z": 2.86, "rotation": 0 },
+
+      { "kind": "planeTree", "x": 1.52, "z": 2.36, "rotation": 0 },
+      { "kind": "planeTree", "x": 1.78, "z": 2.36, "rotation": 50 },
+      { "kind": "planeTree", "x": 1.52, "z": 2.92, "rotation": 20 },
+      { "kind": "planeTree", "x": 1.78, "z": 2.92, "rotation": 0 },
+      { "kind": "streetLamp", "x": 1.42, "z": 2.2, "rotation": 0 },
+
+      { "kind": "notreDame", "x": 2.63, "z": 2.6, "rotation": 0 },
+      { "kind": "planeTree", "x": 2.2, "z": 2.36, "rotation": 0 },
+      { "kind": "planeTree", "x": 2.2, "z": 2.92, "rotation": 35 },
+      { "kind": "streetLamp", "x": 2.9, "z": 2.28, "rotation": 0 }
+    ]
+  }
+}

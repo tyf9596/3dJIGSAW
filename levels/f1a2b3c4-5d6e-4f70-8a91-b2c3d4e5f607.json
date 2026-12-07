@@ -1,0 +1,38 @@
+{
+  "order": 6,
+  "name": "Versailles",
+  "payload": {
+    "shape": "cube",
+    "solid": "brick",
+    "title": "West, through the wood to the palace",
+    "slot": [
+      -6,
+      -1
+    ],
+    "seed": 61,
+    "waves": [
+      [
+        "T"
+      ],
+      [
+        "F",
+        "R"
+      ],
+      [
+        "B",
+        "L"
+      ],
+      [
+        "D"
+      ]
+    ],
+    "mix": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "prompt": "A longer shape: four of its faces are double.",
+    "sceneFile": "paris-versailles.scene.json"
+  }
+}

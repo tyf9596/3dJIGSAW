@@ -1,0 +1,20 @@
+<title>3D Jigsaw</title>
+<meta name="theme-color" content="#ffd9b0">
+<!--
+  The page of the shared, playable build (published as a Claude artifact; index.html is the same
+  game for the local server). It is a fragment on purpose: the artifact host wraps it in its own
+  document. One visual world, the sunset stage, so the page keeps a single theme; every colour is
+  set in styles.css. The game's files sit beside this page and are loaded by relative URL.
+  A link ending in #level-3 starts on level 3.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<div id="stage"></div>
+<div id="loading" class="bg sunset"><span>Loading…</span></div>
+<script type="module" src="src/main.js"></script>

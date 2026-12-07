@@ -1,0 +1,14 @@
+{
+  "order": 5,
+  "name": "The North",
+  "payload": {
+    "shape": "cube",
+    "title": "The north of Paris",
+    "slot": [1, -3],
+    "seed": 53,
+    "waves": [["T", "F", "B", "L", "R", "D"]],
+    "mix": [6],
+    "prompt": "All six faces at once.",
+    "sceneFile": "paris-north.scene.json"
+  }
+}

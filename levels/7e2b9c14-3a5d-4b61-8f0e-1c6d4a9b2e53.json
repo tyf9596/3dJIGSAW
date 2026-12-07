@@ -1,0 +1,14 @@
+{
+  "order": 2,
+  "name": "The East",
+  "payload": {
+    "shape": "cube",
+    "title": "The east of Paris",
+    "slot": [2, 1],
+    "seed": 11,
+    "waves": [["T", "F", "R"], ["B", "L", "D"]],
+    "mix": [1, 1],
+    "prompt": "Three faces at a time. A piece may have strayed.",
+    "sceneFile": "paris-east.scene.json"
+  }
+}

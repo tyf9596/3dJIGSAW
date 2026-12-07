@@ -1,0 +1,394 @@
+:root {
+  --ink: #4a2c50;
+  --ink-soft: #86678c;
+  --paper: rgba(255, 252, 245, 0.9);
+  --accent: #ff6b57;
+  --accent-dark: #d6483c;
+  --go: #3fc46b;
+  --go-dark: #2a9c52;
+  --font: 'Fredoka', 'Nunito', system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #2b1d33;
+}
+
+body {
+  font-family: var(--font);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* "none" is see-through: show a checkerboard behind the page so that is visible. */
+body[data-bg='none'] {
+  background: repeating-conic-gradient(#d9d9d9 0% 25%, #f4f4f4 0% 50%) 0 0 / 28px 28px;
+}
+
+.stage {
+  --s: 0.36;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+}
+
+/*
+  On a desk the game keeps its phone shape: an upright frame in the middle of the window, never
+  wider than 9 : 16. A phone held upright is narrower than that already and is filled edge to edge.
+  A phone on its side (too short for a frame worth playing in) keeps the wide layout further down.
+*/
+@media (min-height: 520px) {
+  html, body { background: radial-gradient(120% 90% at 50% 40%, #5b4266 0%, #2b1d33 70%); }
+  .stage, #loading {
+    max-width: calc(100vh * 0.5625);
+    max-width: calc(100dvh * 0.5625);
+    margin: 0 auto;
+  }
+  #loading { right: 0; left: 0; }
+}
+@media (min-height: 520px) and (min-aspect-ratio: 3/5) {
+  /* There is room at the sides: stand the frame off the window's edges like a handset. */
+  .stage, #loading {
+    top: 12px;
+    height: calc(100% - 24px);
+    max-width: calc((100vh - 24px) * 0.5625);
+    max-width: calc((100dvh - 24px) * 0.5625);
+    border-radius: 28px;
+    box-shadow: 0 24px 70px rgba(18, 8, 24, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  #loading { bottom: 12px; height: auto; }
+}
+
+.stage > .bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.stage > .layer3d { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; }
+.stage > .fx { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+.stage > .hud { z-index: 2; }
+.stage > .overlay { z-index: 4; }
+
+/* Shown while the levels and landmark models download; main.js removes it. */
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: clamp(18px, 5vmin, 30px);
+  color: var(--ink);
+  transition: opacity 0.35s;
+}
+#loading span { animation: breathe 1.2s ease-in-out infinite alternate; }
+#loading.done { opacity: 0; pointer-events: none; }
+@keyframes breathe { from { opacity: 0.45; } to { opacity: 1; } }
+
+/* ---------- scene backgrounds ---------- */
+.bg.sunset { background: radial-gradient(130% 85% at 50% 44%, #fff5e1 0%, #ffe0b8 34%, #ffbfa8 64%, #d3a6e6 100%); }
+/* A far line of mansard roofs and chimney pots along the bottom, behind the cube. */
+.stage.cube > .bg.sunset { background-repeat: repeat-x, no-repeat; background-position: bottom center, center; background-size: auto 13%, 100% 100%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 120' preserveAspectRatio='none'%3E%3Cpath fill='%23b9708c' fill-opacity='.26' d='M0 120V70l18-22h52l16 22v-34h8v-10h10v10h8v34l20-30h44l18 30V52l30-20h38l26 20v18h14V30h8V18h9v12h8v40l22-26h60l20 26V56l16-14h46l18 14v14l24-28h40l22 28v50z'/%3E%3C/svg%3E"), radial-gradient(130% 85% at 50% 44%, #fff5e1 0%, #ffe0b8 34%, #ffbfa8 64%, #d3a6e6 100%); }
+.bg.meadow { background: radial-gradient(130% 85% at 50% 44%, #f7ffe0 0%, #d3f3c4 36%, #9adfc9 68%, #6dbccd 100%); }
+.bg.dusk { background: radial-gradient(130% 85% at 50% 44%, #7a5bb0 0%, #513a86 44%, #2d2157 100%); }
+.bg.none { background: transparent; }
+.bg.chromakey { background: #00ff00; }
+
+.bg.sunset::before, .bg.sunset::after,
+.bg.meadow::before, .bg.meadow::after,
+.bg.dusk::before, .bg.dusk::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 68%);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+.bg::before { width: 90vmin; height: 90vmin; left: -30vmin; top: -18vmin; }
+.bg::after { width: 110vmin; height: 110vmin; right: -45vmin; bottom: -30vmin; animation-duration: 21s; animation-direction: alternate-reverse; }
+.bg.dusk::before, .bg.dusk::after { background: radial-gradient(circle, rgba(255, 190, 230, 0.28) 0%, rgba(255, 190, 230, 0) 68%); }
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(6vmin, 4vmin, 0) scale(1.12); }
+}
+
+/* ---------- HUD ---------- */
+.hud {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: calc(var(--s) * 40px) calc(var(--s) * 40px) calc(var(--s) * 64px);
+  padding-top: max(calc(var(--s) * 40px), env(safe-area-inset-top, 0px));
+  padding-bottom: max(calc(var(--s) * 64px), env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+  color: var(--ink);
+  transition: opacity 0.25s;
+}
+.hud.quiet .reshuffle { opacity: 0; pointer-events: none; }
+.hud.quiet .clue { opacity: 0; }
+.clue { transition: opacity 0.2s; }
+
+.topbar { display: flex; justify-content: space-between; align-items: stretch; gap: calc(var(--s) * 24px); }
+
+.chip {
+  background: var(--paper);
+  border-radius: calc(var(--s) * 44px);
+  padding: calc(var(--s) * 22px) calc(var(--s) * 44px) calc(var(--s) * 24px);
+  box-shadow: 0 calc(var(--s) * 8px) 0 rgba(74, 44, 80, 0.13), 0 calc(var(--s) * 18px) calc(var(--s) * 44px) rgba(74, 44, 80, 0.14);
+  min-width: 0;
+}
+.chip.level { display: flex; flex-direction: column; justify-content: center; }
+.lvl-name { font-weight: 600; font-size: calc(var(--s) * 54px); line-height: 1.12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.progress { font-weight: 500; font-size: calc(var(--s) * 38px); line-height: 1.25; color: var(--ink-soft); }
+
+.chip.moves { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; flex: none; }
+.chip.moves small { font-weight: 500; font-size: calc(var(--s) * 30px); line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.moves-value { font-weight: 600; font-size: calc(var(--s) * 58px); line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.moves-value.tight { color: var(--accent-dark); }
+
+.clue {
+  align-self: center;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: calc(var(--s) * 30px);
+  padding: calc(var(--s) * 14px) calc(var(--s) * 44px) calc(var(--s) * 16px);
+  border-radius: calc(var(--s) * 40px);
+  background: rgba(74, 44, 80, 0.82);
+  color: #fff7e6;
+  font-weight: 500;
+  font-size: calc(var(--s) * 44px);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.clue[hidden] { display: none; }
+
+.spacer { flex: 1; }
+
+/* Landscape: the clue rides up beside the chips and the buttons sit in the bottom-right corner. */
+.stage.wide .hud { padding-bottom: max(calc(var(--s) * 44px), env(safe-area-inset-bottom, 0px)); }
+.stage.wide .clue { margin-top: calc(var(--s) * -110px); max-width: 56%; }
+.stage.wide .hud > .btn, .stage.wide .overlay.win > .btn { align-self: flex-end; }
+.stage.wide .overlay.win { padding-top: calc(var(--s) * 60px); padding-bottom: max(calc(var(--s) * 44px), env(safe-area-inset-bottom, 0px)); }
+
+.btn {
+  pointer-events: auto;
+  align-self: center;
+  border: 0;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: calc(var(--s) * 56px);
+  line-height: 1.1;
+  color: #fff;
+  background: var(--accent);
+  border-radius: calc(var(--s) * 64px);
+  padding: calc(var(--s) * 32px) calc(var(--s) * 100px) calc(var(--s) * 36px);
+  box-shadow: 0 calc(var(--s) * 12px) 0 var(--accent-dark), 0 calc(var(--s) * 28px) calc(var(--s) * 44px) rgba(120, 40, 50, 0.28);
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s, opacity 0.2s;
+  touch-action: manipulation;
+}
+.btn:active { transform: translateY(calc(var(--s) * 8px)); box-shadow: 0 calc(var(--s) * 4px) 0 var(--accent-dark), 0 calc(var(--s) * 12px) calc(var(--s) * 24px) rgba(120, 40, 50, 0.25); }
+.btn:focus-visible { outline: calc(var(--s) * 8px) solid #fff; outline-offset: calc(var(--s) * 6px); }
+.btn.next { background: var(--go); box-shadow: 0 calc(var(--s) * 12px) 0 var(--go-dark), 0 calc(var(--s) * 28px) calc(var(--s) * 44px) rgba(20, 90, 50, 0.3); }
+.btn.next:active { box-shadow: 0 calc(var(--s) * 4px) 0 var(--go-dark); }
+.btn.secondary { background: #eadfeb; color: var(--ink); box-shadow: 0 calc(var(--s) * 10px) 0 #cbb9cf; }
+.btn.secondary:active { box-shadow: 0 calc(var(--s) * 4px) 0 #cbb9cf; }
+
+/* ---------- face card: a short note when a face of the cube is finished ---------- */
+.stage > .card {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: max(calc(var(--s) * 64px), env(safe-area-inset-bottom, 0px));
+  width: min(calc(var(--s) * 940px), 92%);
+  box-sizing: border-box;
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--s) * 10px);
+  padding: calc(var(--s) * 40px) calc(var(--s) * 52px) calc(var(--s) * 44px);
+  border: 0;
+  border-radius: calc(var(--s) * 52px);
+  background: #fffaf0;
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 calc(var(--s) * 12px) 0 rgba(74, 44, 80, 0.2), 0 calc(var(--s) * 40px) calc(var(--s) * 80px) rgba(40, 20, 50, 0.3);
+  transform: translateX(-50%);
+  touch-action: manipulation;
+}
+.stage > .card.show { display: flex; animation: card-in 0.45s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+.card-pic { display: none; }
+.card.has-pic { overflow: hidden; }
+.card.has-pic .card-pic {
+  display: block;
+  align-self: stretch;
+  height: calc(var(--s) * 320px);
+  margin: calc(var(--s) * -40px) calc(var(--s) * -52px) calc(var(--s) * -6px);
+  background: #e9dcc0 center / cover no-repeat; /* the pictures are cut to this band's shape (assets/cards) */
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(180deg, #000 58%, rgba(0, 0, 0, 0) 100%);
+}
+.card.has-pic .card-step {
+  position: absolute;
+  top: calc(var(--s) * 30px);
+  left: calc(var(--s) * 36px);
+  padding: calc(var(--s) * 8px) calc(var(--s) * 24px) calc(var(--s) * 10px);
+  border-radius: calc(var(--s) * 30px);
+  background: rgba(255, 250, 240, 0.94);
+  box-shadow: 0 calc(var(--s) * 4px) calc(var(--s) * 14px) rgba(40, 20, 50, 0.25);
+}
+.card-step { font-weight: 600; font-size: calc(var(--s) * 34px); letter-spacing: 0.1em; color: var(--accent-dark); }
+.card-title { font-weight: 700; font-size: calc(var(--s) * 68px); line-height: 1.1; }
+.card-text { font-weight: 500; font-size: calc(var(--s) * 42px); line-height: 1.35; color: var(--ink-soft); }
+.card-text[hidden] { display: none; }
+.card-go {
+  align-self: flex-end;
+  margin-top: calc(var(--s) * 14px);
+  padding: calc(var(--s) * 16px) calc(var(--s) * 48px) calc(var(--s) * 20px);
+  border-radius: calc(var(--s) * 48px);
+  background: var(--go);
+  color: #fff;
+  font-weight: 600;
+  font-size: calc(var(--s) * 44px);
+  box-shadow: 0 calc(var(--s) * 8px) 0 var(--go-dark);
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(calc(var(--s) * 120px)); }
+  to { opacity: 1; transform: translateX(-50%); }
+}
+
+/* ---------- level list: behind the level chip, for trying any level ---------- */
+button.chip.level { border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; pointer-events: auto; touch-action: manipulation; }
+.chip.level .lvl-name::after { content: ' \25BE'; font-size: 0.72em; opacity: 0.5; }
+.overlay.levels {
+  z-index: 6;
+  align-items: flex-start;
+  padding: calc(var(--s) * 190px) calc(var(--s) * 26px) calc(var(--s) * 40px);
+  background: rgba(43, 29, 51, 0.38);
+  animation: fade 0.18s ease-out both;
+}
+.levels-panel {
+  box-sizing: border-box;
+  width: min(calc(var(--s) * 760px), 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: calc(var(--s) * 30px);
+  border-radius: calc(var(--s) * 44px);
+  background: #fffaf0;
+  color: var(--ink);
+  box-shadow: 0 calc(var(--s) * 12px) 0 rgba(74, 44, 80, 0.2), 0 calc(var(--s) * 40px) calc(var(--s) * 80px) rgba(40, 20, 50, 0.3);
+}
+.levels-head { margin: 0 calc(var(--s) * 14px) calc(var(--s) * 14px); font-weight: 600; font-size: calc(var(--s) * 34px); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-dark); }
+.levels-list { display: flex; flex-direction: column; gap: calc(var(--s) * 10px); }
+.levels-group { margin: calc(var(--s) * 18px) calc(var(--s) * 14px) calc(var(--s) * 2px); font-weight: 600; font-size: calc(var(--s) * 28px); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.levels-group:first-child { margin-top: 0; }
+.levels-item {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--s) * 22px);
+  padding: calc(var(--s) * 18px) calc(var(--s) * 22px);
+  border: 0;
+  border-radius: calc(var(--s) * 28px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  font-size: calc(var(--s) * 46px);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.levels-item:hover, .levels-item:focus-visible { background: rgba(74, 44, 80, 0.08); outline: none; }
+.levels-item.current { background: rgba(255, 107, 87, 0.16); }
+.levels-no { flex: none; width: calc(var(--s) * 66px); height: calc(var(--s) * 66px); border-radius: 50%; background: var(--ink); color: #fffaf0; font-size: calc(var(--s) * 38px); line-height: calc(var(--s) * 66px); text-align: center; }
+.levels-item.current .levels-no { background: var(--accent); }
+.levels-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.levels-tag { flex: none; padding: calc(var(--s) * 4px) calc(var(--s) * 18px); border-radius: calc(var(--s) * 20px); background: rgba(74, 44, 80, 0.1); color: var(--ink-soft); font-weight: 500; font-size: calc(var(--s) * 30px); }
+
+/* ---------- overlays ---------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+.overlay.show { display: flex; }
+
+.overlay.win {
+  justify-content: space-between;
+  padding: calc(var(--s) * 250px) calc(var(--s) * 40px) calc(var(--s) * 64px);
+  padding-bottom: max(calc(var(--s) * 64px), env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, rgba(43, 29, 51, 0.5) 0%, rgba(43, 29, 51, 0) 42%, rgba(43, 29, 51, 0) 70%, rgba(43, 29, 51, 0.38) 100%);
+  animation: fade 0.3s ease-out both;
+}
+.win-head { display: flex; flex-direction: column; align-items: center; align-self: stretch; }
+.stars { font-size: calc(var(--s) * 96px); line-height: 1; color: #ffd84d; letter-spacing: 0.06em; text-shadow: 0 calc(var(--s) * 6px) 0 #c9861a; animation: pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.banner {
+  margin-top: calc(var(--s) * 20px);
+  padding: calc(var(--s) * 26px) calc(var(--s) * 96px) calc(var(--s) * 32px);
+  max-width: 92%;
+  box-sizing: border-box;
+  border-radius: calc(var(--s) * 40px);
+  background: linear-gradient(180deg, #ffe169 0%, #ffbb33 100%);
+  color: #7a3b12;
+  font-weight: 700;
+  font-size: calc(var(--s) * 112px);
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: break-word;
+  box-shadow: 0 calc(var(--s) * 14px) 0 #d78a18, 0 calc(var(--s) * 36px) calc(var(--s) * 60px) rgba(60, 20, 40, 0.35);
+  transform: rotate(-3deg);
+  animation: pop 0.55s 0.08s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.win-sub { margin-top: calc(var(--s) * 44px); color: #fff; font-weight: 500; font-size: calc(var(--s) * 46px); text-shadow: 0 2px 8px rgba(43, 29, 51, 0.6); animation: fade 0.4s 0.3s both; }
+.overlay.win .btn { animation: rise 0.45s 0.35s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+
+/* The cube's finale keeps the banner small: the unfolded map is the prize and gets the room. */
+/* The flat city stays under the finger while the banner is up: only the button takes presses. */
+.stage.cube .overlay.win { padding-top: calc(var(--s) * 176px); pointer-events: none; }
+.stage.cube .overlay.win .btn { pointer-events: auto; }
+.stage.cube .overlay.win .stars { font-size: calc(var(--s) * 64px); }
+.stage.cube .overlay.win .banner { margin-top: calc(var(--s) * 12px); padding: calc(var(--s) * 16px) calc(var(--s) * 70px) calc(var(--s) * 22px); font-size: calc(var(--s) * 82px); border-radius: calc(var(--s) * 32px); }
+.stage.cube .overlay.win .win-sub { margin-top: calc(var(--s) * 30px); }
+.stage.cube.wide .overlay.win { padding-top: calc(var(--s) * 40px); }
+
+.overlay.lose { justify-content: center; background: rgba(43, 29, 51, 0.55); animation: fade 0.25s ease-out both; }
+.modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--s) * 30px);
+  width: calc(var(--s) * 760px);
+  max-width: 86%;
+  box-sizing: border-box;
+  padding: calc(var(--s) * 64px) calc(var(--s) * 56px) calc(var(--s) * 72px);
+  border-radius: calc(var(--s) * 64px);
+  background: #fff9ee;
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 calc(var(--s) * 16px) 0 rgba(74, 44, 80, 0.22), 0 calc(var(--s) * 50px) calc(var(--s) * 90px) rgba(20, 10, 30, 0.45);
+  animation: pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.modal h2 { margin: 0; font-weight: 700; font-size: calc(var(--s) * 76px); line-height: 1.12; overflow-wrap: anywhere; }
+.modal p { margin: 0 0 calc(var(--s) * 16px); font-weight: 500; font-size: calc(var(--s) * 42px); color: var(--ink-soft); }
+.modal .btn { align-self: stretch; }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.4) rotate(-3deg); } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(calc(var(--s) * 80px)); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bg::before, .bg::after { animation: none; }
+}

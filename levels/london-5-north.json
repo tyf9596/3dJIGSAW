@@ -1,0 +1,28 @@
+{
+  "order": 5,
+  "name": "North London",
+  "payload": {
+    "shape": "cube",
+    "title": "North London",
+    "slot": [
+      -1,
+      -4
+    ],
+    "seed": 113,
+    "waves": [
+      [
+        "T",
+        "F",
+        "B",
+        "L",
+        "R",
+        "D"
+      ]
+    ],
+    "mix": [
+      6
+    ],
+    "prompt": "All six at once. Follow the canal.",
+    "sceneFile": "london-north.scene.json"
+  }
+}

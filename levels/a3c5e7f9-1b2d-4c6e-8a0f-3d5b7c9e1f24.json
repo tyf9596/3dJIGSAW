@@ -1,0 +1,14 @@
+{
+  "order": 3,
+  "name": "The West",
+  "payload": {
+    "shape": "cube",
+    "title": "The west of Paris",
+    "slot": [-2, -1],
+    "seed": 23,
+    "waves": [["T", "F", "R"], ["B", "L", "D"]],
+    "mix": [2, 2],
+    "prompt": "Three faces at a time, and more pieces astray.",
+    "sceneFile": "paris-west.scene.json"
+  }
+}

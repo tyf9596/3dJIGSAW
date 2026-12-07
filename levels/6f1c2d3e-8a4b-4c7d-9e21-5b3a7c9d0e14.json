@@ -1,0 +1,29 @@
+{
+  "order": 1,
+  "name": "Brook Hollow",
+  "payload": {
+    "cols": 4, "rows": 4, "shuffleSwaps": 12, "seed": 7, "maxMoves": 0,
+    "prompt": "Reconnect the brook!",
+    "tiles": [
+      { "ground": "grass", "props": [ { "kind": "pineTree", "x": 0.3, "z": 0.3, "rotation": 0, "scale": 1.15 }, { "kind": "pineTree", "x": 0.72, "z": 0.42, "rotation": 30, "scale": 0.9 }, { "kind": "owl", "x": 0.55, "z": 0.8, "rotation": 20 }, { "kind": "mushroom", "x": 0.15, "z": 0.75, "rotation": 0, "scale": 0.8 } ] },
+      { "ground": "water", "props": [ { "kind": "rock", "x": 0.28, "z": 0.3, "rotation": 0, "scale": 1.2 }, { "kind": "rock", "x": 0.75, "z": 0.7, "rotation": 90, "scale": 0.85 }, { "kind": "reeds", "x": 0.82, "z": 0.22, "rotation": 0 } ] },
+      { "ground": "grass", "props": [ { "kind": "hut", "x": 0.5, "z": 0.42, "rotation": 0, "scale": 1.3 }, { "kind": "flowerPatch", "x": 0.14, "z": 0.86, "rotation": 0 }, { "kind": "bush", "x": 0.9, "z": 0.86, "rotation": 0, "scale": 0.7 } ] },
+      { "ground": "grass", "props": [ { "kind": "roundTree", "x": 0.52, "z": 0.42, "rotation": 0, "scale": 1.4 }, { "kind": "bush", "x": 0.18, "z": 0.8, "rotation": 0, "scale": 0.85 }, { "kind": "mushroom", "x": 0.85, "z": 0.85, "rotation": 45, "scale": 0.7 } ] },
+
+      { "ground": "grass", "props": [ { "kind": "signpost", "x": 0.72, "z": 0.45, "rotation": 0 }, { "kind": "flowerPatch", "x": 0.25, "z": 0.3, "rotation": 0 }, { "kind": "flowerPatch", "x": 0.3, "z": 0.78, "rotation": 90, "scale": 0.9 }, { "kind": "rock", "x": 0.85, "z": 0.85, "rotation": 0, "scale": 0.7 } ] },
+      { "ground": "water", "props": [ { "kind": "bridge", "x": 0.5, "z": 0.5, "rotation": 0 }, { "kind": "lilyPad", "x": 0.3, "z": 0.9, "rotation": 0, "scale": 0.8 }, { "kind": "reeds", "x": 0.85, "z": 0.1, "rotation": 0, "scale": 0.8 } ] },
+      { "ground": "grass", "props": [ { "kind": "pathStone", "x": 0.15, "z": 0.5, "rotation": 0 }, { "kind": "pathStone", "x": 0.45, "z": 0.38, "rotation": 40 }, { "kind": "pathStone", "x": 0.62, "z": 0.12, "rotation": 80 }, { "kind": "lantern", "x": 0.82, "z": 0.72, "rotation": 0 } ] },
+      { "ground": "dirt", "props": [ { "kind": "fence", "x": 0.5, "z": 0.03, "rotation": 0 }, { "kind": "fence", "x": 0.5, "z": 0.97, "rotation": 0 }, { "kind": "gate", "x": 0.03, "z": 0.5, "rotation": 90 }, { "kind": "pumpkin", "x": 0.35, "z": 0.35, "rotation": 0, "scale": 1.15 }, { "kind": "pumpkin", "x": 0.68, "z": 0.55, "rotation": 40, "scale": 0.95 }, { "kind": "pumpkin", "x": 0.4, "z": 0.74, "rotation": 80, "scale": 0.75 }, { "kind": "crate", "x": 0.8, "z": 0.22, "rotation": 15, "scale": 0.9 } ] },
+
+      { "ground": "grass", "props": [ { "kind": "campfire", "x": 0.6, "z": 0.62, "rotation": 0 }, { "kind": "bench", "x": 0.6, "z": 0.2, "rotation": 0 }, { "kind": "fox", "x": 0.22, "z": 0.62, "rotation": 70, "scale": 1.1 } ] },
+      { "ground": "water", "props": [ { "kind": "duck", "x": 0.45, "z": 0.5, "rotation": 120 }, { "kind": "reeds", "x": 0.14, "z": 0.82, "rotation": 0 }, { "kind": "lilyPad", "x": 0.8, "z": 0.2, "rotation": 0 } ] },
+      { "ground": "water", "props": [ { "kind": "lilyPad", "x": 0.32, "z": 0.62, "rotation": 0, "scale": 1.2 }, { "kind": "frog", "x": 0.32, "z": 0.62, "rotation": 330 }, { "kind": "rock", "x": 0.82, "z": 0.25, "rotation": 0, "scale": 0.9 }, { "kind": "reeds", "x": 0.9, "z": 0.85, "rotation": 0, "scale": 0.8 } ] },
+      { "ground": "stone", "props": [ { "kind": "well", "x": 0.5, "z": 0.45, "rotation": 0, "scale": 1.1 }, { "kind": "lantern", "x": 0.14, "z": 0.18, "rotation": 0 }, { "kind": "barrel", "x": 0.84, "z": 0.82, "rotation": 0, "scale": 0.9 } ] },
+
+      { "ground": "grass", "props": [ { "kind": "hedgehog", "x": 0.6, "z": 0.55, "rotation": 320, "scale": 1.1 }, { "kind": "mushroom", "x": 0.25, "z": 0.3, "rotation": 0 }, { "kind": "rock", "x": 0.82, "z": 0.2, "rotation": 0, "scale": 0.8 }, { "kind": "flowerPatch", "x": 0.22, "z": 0.8, "rotation": 0, "scale": 0.8 } ] },
+      { "ground": "grass", "props": [ { "kind": "roundTree", "x": 0.3, "z": 0.35, "rotation": 60, "scale": 1.05 }, { "kind": "chest", "x": 0.7, "z": 0.7, "rotation": 340 }, { "kind": "flowerPatch", "x": 0.85, "z": 0.25, "rotation": 0, "scale": 0.8 } ] },
+      { "ground": "water", "props": [ { "kind": "duck", "x": 0.55, "z": 0.4, "rotation": 200, "scale": 0.7 }, { "kind": "reeds", "x": 0.18, "z": 0.3, "rotation": 0 }, { "kind": "reeds", "x": 0.86, "z": 0.75, "rotation": 0, "scale": 0.85 }, { "kind": "lilyPad", "x": 0.3, "z": 0.8, "rotation": 120, "scale": 0.7 } ] },
+      { "ground": "grass", "props": [ { "kind": "pineTree", "x": 0.72, "z": 0.3, "rotation": 0 }, { "kind": "bench", "x": 0.4, "z": 0.62, "rotation": 20 }, { "kind": "pumpkin", "x": 0.8, "z": 0.78, "rotation": 0, "scale": 0.7 }, { "kind": "bush", "x": 0.15, "z": 0.25, "rotation": 0, "scale": 0.8 } ] }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "order": 3,
+  "name": "Kensington & Chelsea",
+  "payload": {
+    "shape": "cube",
+    "title": "Kensington & Chelsea",
+    "slot": [
+      -2,
+      -1
+    ],
+    "seed": 97,
+    "waves": [
+      [
+        "T",
+        "F",
+        "L",
+        "R"
+      ],
+      [
+        "B",
+        "D"
+      ]
+    ],
+    "mix": [
+      3,
+      1
+    ],
+    "prompt": "Parks, museums and painted houses.",
+    "sceneFile": "london-kensington.scene.json"
+  }
+}
