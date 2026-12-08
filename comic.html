@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D Jigsaw: the opening comic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* The opening comic on its own, in a phone-shaped frame, played over and over. The game plays
+     the same comic (src/ui/comic.js, levels/comic.json) before level 1 the first time. */
+  html, body { margin: 0; height: 100%; background: #2b1d33; }
+  body { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  #frame { position: relative; width: min(100vw, calc(100vh * 9 / 16)); height: min(100vh, calc(100vw * 16 / 9)); border-radius: min(5vw, 28px); overflow: hidden; }
+</style>
+</head>
+<body>
+<div id="frame"></div>
+<script type="module">
+  import { loadComic, playComic } from './src/ui/comic.js';
+  const comic = await loadComic();
+  const frame = document.getElementById('frame');
+  // ?taps=N taps through N panels at once (for stills: 2 shows all of page 1, 5 all of page 2)
+  let taps = Number(new URLSearchParams(location.search).get('taps')) || 0;
+  for (;;) {
+    const playing = playComic(frame, comic);
+    for (; taps > 0; taps--) {
+      await new Promise((r) => setTimeout(r, 340));
+      frame.querySelector('.comic-sheet').click();
+    }
+    await playing;
+  }
+</script>
+</body>
+</html>

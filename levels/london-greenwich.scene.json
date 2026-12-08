@@ -1,12 +1,12 @@
 {
   "note": "Written by tools/city/london.py from the plan of the whole city. Edit the plan, not this file.",
   "faces": {
-    "T": {"name": "Greenwich & the Cutty Sark", "blurb": "Wren's Naval College stands in two halves so that the Queen's House behind it keeps its view of the river. The Cutty Sark, the fastest tea clipper of her day, sits in a dry dock beside it.", "ground": "water", "edge": "#b9aa8f"},
-    "F": {"name": "Greenwich Park & the Observatory", "blurb": "Since 1833 a red ball has dropped down the mast on the Observatory at one in the afternoon every day, so that the ships on the river could set their clocks by it.", "ground": "water", "edge": "#b9aa8f"},
-    "B": {"name": "Canary Wharf", "blurb": "The towers stand on the old West India Docks, where ships once brought sugar and rum. The little trains that loop between them have no drivers.", "ground": "water", "edge": "#b9aa8f"},
-    "L": {"name": "Wapping Wharves", "blurb": "Pirates were hanged at Execution Dock in Wapping and left until three tides had washed over them. At low tide the mudlarks still comb the foreshore for clay pipes and old coins.", "ground": "water", "edge": "#b9aa8f"},
-    "R": {"name": "The Thames Barrier", "blurb": "The Thames Barrier was finished in 1982. Its steel gates lie flat on the river bed and turn up to stand as tall as a five-storey house when a surge comes up from the sea.", "ground": "water", "edge": "#b9aa8f"},
-    "D": {"name": "Longitude", "blurb": "A ship can tell how far east or west it is by comparing noon with the time at Greenwich. John Harrison spent forty years making a clock steady enough to keep that time at sea.", "ground": "#b9773f", "edge": "#8a5530"}
+    "T": {"name": "Greenwich & the Cutty Sark", "blurb": "Wren's Naval College stands in two halves so that the Queen's House behind it keeps its view of the river. The Cutty Sark, the fastest tea clipper of her day, sits in a dry dock beside it.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/ldn-cuttysark.jpg"},
+    "F": {"name": "Greenwich Park & the Observatory", "blurb": "Since 1833 a red ball has dropped down the mast on the Observatory at one in the afternoon every day, so that the ships on the river could set their clocks by it.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/ldn-observatory.jpg"},
+    "B": {"name": "Canary Wharf", "blurb": "The towers stand on the old West India Docks, where ships once brought sugar and rum. The little trains that loop between them have no drivers.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/ldn-canarywharf.jpg"},
+    "L": {"name": "Wapping Wharves", "blurb": "Pirates were hanged at Execution Dock in Wapping and left until three tides had washed over them. At low tide the mudlarks still comb the foreshore for clay pipes and old coins.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/ldn-wapping.jpg"},
+    "R": {"name": "The Thames Barrier", "blurb": "The Thames Barrier was finished in 1982. Its steel gates lie flat on the river bed and turn up to stand as tall as a five-storey house when a surge comes up from the sea.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/ldn-barrier.jpg"},
+    "D": {"name": "Longitude", "blurb": "A ship can tell how far east or west it is by comparing noon with the time at Greenwich. John Harrison spent forty years making a clock steady enough to keep that time at sea.", "ground": "#b9773f", "edge": "#8a5530", "image": "assets/cards/ldn-longitude.jpg"}
   },
   "scene": [
     {"kind": "land", "x": 0.0, "z": 0.0, "rotation": 0, "args": {"points": [[0.0, -0.1], [-1.0, -0.098], [-1.0, 0.0], [0.0, 0.0]], "color": "#efe4cf"}},

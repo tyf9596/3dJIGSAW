@@ -108,3 +108,46 @@
   freezing, so parts sized only by their tick (Battersea smoke puffs) no longer show at unit size.
   wxBubbles built at their own size. common.js parked-bus queue now BUS_W/2 + 0.065 (0.03 clear).
   All 13 levels load with cheats.missing() empty and no page problems; dist/jigsaw-3d.html repacked (9.9 MB).
+
+2026-12-08 04:30  Chapters, and the Chrome lockout
+- Saved before anything else: git repo created, tag v1-paris-london (Paris 6 + London 7 as accepted), zip copy in ../jigsaw-3d-backups/. captures/ is left out of the repo.
+- [user] chapters: New York (1 level) is chapter 1, Japan (2 levels) chapter 2, Paris 3, London 4. Order lives in tools/city/chapters.py; game levels are now 1 NY, 2 Tokyo, 3 Kyoto, 4-9 Paris, 10-16 London.
+- [plan] New York: one cube, T Midtown and the Empire State, B Central Park, L Times Square, R the Brooklyn Bridge, F Liberty and the harbour, D a deli still life (docs/newyork.md, tools/city/newyork.py).
+- [plan] Japan: Tokyo (T Tokyo Tower, F Shibuya Crossing, R Asakusa, B the Sumo Ring, L Mount Fuji, D the Sushi Counter) and Kyoto (T the Golden Pavilion, R the Thousand Gates, L the Bamboo Grove, B the White Castle, F the Deer of Nara, D Tea and Sweets); the bullet train line joins the two (docs/japan.md, tools/city/japan.py).
+- State: the three levels load as bare plots (roads, water, names), cheats.missing() empty; the eight props files are empty stubs registered in props/index.js. No modelling yet: waiting for the user on when to run the Opus workers.
+- Not done: Paris level 1 keeps its tutorial waves (2+2+2, no strays) though it is now the fourth level; retune with the new chapters. dist/ is still the v1 pack.
+- [user] "注意不要访问太多次chrome了，给我电脑干锁定了好多次". Their Security log export shows 250 failed logons from chrome.exe in the hours tools/shot.mjs was in heavy use. shot.mjs now refuses to run; docs/modelling.md, docs/newyork.md and docs/japan.md send workers to the Browser pane.
+- [proposal, not built] story and result screen: see the conversation of this date; the user asked to discuss first.
+
+2026-12-08 05:00  My Home, chapter cards, characters
+- [user] level 1 is called "My Home" (chapter New York); every word in the game English. D face of level 1 is now "The Jigsaw Table" (the hero's desk), the hero's brownstone stands on R.
+- [user] hero: a young person who loves jigsaws, doing one when it happened; witch: playful. They asked to SEE how the two are presented: a worker builds them (src/three/props/story/story.js, story.html demo with cast/opening/scatter/peek/escape/postcard). Not in the game until the user has seen it.
+- [user] chapter switching uses option B: built. src/ui/chapters.js: the level chip opens chapter cards swiped sideways (every level still pickable, for testing); the result screen shows a strip of small chapter cards above the button with a line of what opens next; when a chapter closes its card is stamped "Mended" and the strip slides to the next chapter whose padlock lifts. Win title for a whole city: "<CITY> IS MENDED!".
+- Card pictures: tools/city/cards.json lists a picture for every face that lacks one (68); engine.write_level and build.py use it once the file exists. A worker is making them with nano-banana.
+
+2026-12-08 07:30  New York and Japan dressed
+- All 18 faces of the three new levels (My Home, Tokyo, Kyoto) dressed by Opus workers and accepted from their stills: ny/nz (newyork/manhattan.js, manhattan2.js), tk/tz (japan/tokyo.js, tokyo2.js), ky/kz (japan/kyoto.js, kyoto2.js), shared kits newyork/common.js and japan/common.js. Faces as planned in docs/newyork.md and docs/japan.md.
+- Fixes in review: seam spill (a neon strip on a Times Square billboard leaked over the L/T seam and became a long magenta line on T; maples on Kyoto T spilled onto B), Shibuya F reworked (arcade, koban, alley, bike park, two-tone paving, crowd x1.3), sumo roof rebuilt as a hanging shrine roof.
+- Over budget, kept for now: kyGateTunnel 13.8k triangles, kzCastle 9.0k, tkPagoda 7.0k. nycHydrant still crosses its seam by 0.005.
+- newyork.py and japan.py rerun in full: every face of the three levels has its card picture; index order newyork, japan, paris, london. Levels 1-3 load with cheats.missing() empty and no console errors; both flat cities looked at whole (captures/check-ny-city*.png, check-japan-city*.png).
+- Story demo built (src/three/props/story/story.js, story.html, src/story/): hero, witch, six scenes (cast, opening, scatter, peek, escape, postcard). Shown to the user as stills; NOT in the game, waiting for their answer. Characters are about 6k triangles each and need lighter versions before they go in; scatter/escape use a stand-in cube.
+- dist/jigsaw-3d.html repacked (19.8 MB, 96 pictures); the packed build opens on My Home.
+
+2026-12-08 08:30  No 3D characters; two play aids; comic opening (trial)
+- [user] the 3D hero and witch are far from what they pictured: that direction is dropped for now. story.html and props/story/story.js stay on disk, unused.
+- [user] a face finished on the wrong face is moved home by the game: CubeScene.sendHome/wrongPlace, run after every move. The finished picture hops, flies as one chunk to its own face, the tiles there go back the other way, then the normal face-done close-up plays.
+- [user] the last piece elsewhere: when a face of the wave has every piece home but one, the first time in each chapter, a tip replaces the clue at the top ("The last piece may be on another face. Turn the cube!") after 10 s of play time without solving it, or after 3 taps in a row on that face. Once per chapter, kept in localStorage (jigsaw3d.strayTip.<city>); hides after 6 s or when the face is done. CubeScene.strayFace/watchStray/strayTick/strayTap, hud.showTip/hideTip, .clue.tip in styles.css.
+- [user] level 1 is called New York again; chapter 2 is called "Tokyo & Kyoto" (my reading of "第二章和后面的章节都用城市的名字": every chapter named after cities). Titles say ARE for a name with "&".
+- [user] the sumo ring roof hanging on nothing looked strange: removed from tzDohyo (tokyo2.js), 4.5k triangles now.
+- [user] the opening story as a 2D comic: six panels made with nano-banana (assets/comic/, prompts in the scratchpad comic*.sh of this date, character sheet cast.png), shown on comic.html with English captions, tap to turn, Skip. Trial only, not in the game until the user approves.
+- [user] comic panels should not all be square: comic.html now lays each of two pages out as three panels of different sizes cut at angles (SVG clip polygons), shown one per tap; [user] add short lively dialogue: English speech bubbles (the witch in lilac), yellow caption boxes and one sound word per page. Panel p6 redrawn with a correct world map (old one kept as p6-old.png). dist repacked with the gameplay changes.
+- [user] "Yes, put it in": the comic is now the game's opening. src/ui/comic.js plays levels/comic.json over the stage before level 1, once per device (localStorage jigsaw3d.comicSeen, set on Skip or on the last button); ?comic plays it again, ?level=N or #level-N links skip it. The cube waits under it and its intro starts when it closes. pack.py packs levels/comic.json with its pictures (dist 21.8 MB). comic.html now plays the same module on its own (?taps=N for stills).
+
+## 2026-12-08 09:30 Phone performance, no visible change
+- [user] the game stutters on a phone; "我可不想损失表现力噢": any optimisation must leave the picture as it is.
+- tiles.js mergeStatic now merges the parts of moving props that never move. Which parts move is found by running each prop's tick at 85 moments (idle loop over two minutes, the finale, the party); a part hidden at every moment, or marked live, is left alone. Parts that only hold still inside a moving group (a taxi's body) are merged inside that group. Checked against a 0.1 s scan of every prop of all 16 levels: no part the 85 moments call still moves.
+- Triangles of the tile-level merged mesh that lie wholly outside the tile footprint are dropped (they were always clipped away; shadows are clipped too).
+- Merged geometry is written straight into its arrays (bake) instead of clone/toNonIndexed/mergeGeometries.
+- Result, solved cube, one face in view (main pass + shadow pass): Tokyo 1712 -> 801 draw calls, 329k -> 244k triangles; New York 2551 -> 1525, 357k -> 289k. Desktop frame 24 -> 14 ms on Tokyo. Building a level costs about 0.1 s more on desktop (the tick sampling).
+- A/B stills in one page with the same camera (captures/ab-*): only scattered single pixels on tile seams differ.
+- Not done, because each changes what is seen or risks it: a 30 fps cap, a lower resolution when frames drop, a cheaper shadow map, and skipping faces hidden behind the cube (loose tiles leave gaps to see through). Left for the user to choose.

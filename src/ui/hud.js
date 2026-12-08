@@ -1,3 +1,5 @@
+import { ChapterDeck } from './chapters.js';
+
 // The 2D layer over the board: top bar, clue caption, Reshuffle, win and lose overlays.
 // Sizes follow a 1080-wide design frame through the --s custom property on the stage.
 
@@ -88,14 +90,45 @@ export class Hud {
     this.levelsList.replaceChildren(...rows);
   }
 
-  toggleLevels(open = !this.levels.classList.contains('show')) {
-    this.levels.classList.toggle('show', open);
+  toggleLevels(open) {
+    // The cube game lists its levels by chapter (setChapters); the flat boards keep the plain list.
+    if (this.deck) {
+      this.deck.toggle(open);
+      return;
+    }
+    this.levels.classList.toggle('show', open ?? !this.levels.classList.contains('show'));
+  }
+
+  /** The levels as chapter cards (ui/chapters.js): chapters from chaptersOf, the level in play, what picking one does. */
+  setChapters(chapters, current, onPick) {
+    if (!this.deck) this.deck = new ChapterDeck(this.stage);
+    this.deck.set(chapters, current, onPick);
   }
 
   setLevel(name, prompt) {
+    this.tipSaved = null;
+    this.clueEl.classList.remove('tip');
     this.nameEl.textContent = name;
     this.clueEl.textContent = prompt || '';
     this.clueEl.hidden = !prompt;
+  }
+
+  /** A tip in the clue's place at the top, in a brighter colour, until hideTip. */
+  showTip(text) {
+    if (!this.tipSaved) this.tipSaved = { text: this.clueEl.textContent, hidden: this.clueEl.hidden };
+    this.clueEl.textContent = text;
+    this.clueEl.hidden = false;
+    this.clueEl.classList.remove('tip');
+    void this.clueEl.offsetWidth;
+    this.clueEl.classList.add('tip');
+  }
+
+  hideTip() {
+    if (!this.tipSaved) return;
+    this.clueEl.classList.remove('tip');
+    this.clueEl.textContent = this.tipSaved.text;
+    this.clueEl.hidden = this.tipSaved.hidden;
+    this.tipSaved = null;
   }
 
   setProgress(homed, total, unit = 'placed') {
@@ -187,7 +220,7 @@ export class Hud {
     const pad = h * 0.015;
     return {
       top: this.winSub.offsetTop + this.winSub.offsetHeight + pad,
-      bottom: wide ? h * 0.06 : Math.max(0, h - this.nextBtn.offsetTop + pad),
+      bottom: wide ? h * 0.06 : Math.max(0, h - (this.strip && this.strip.isConnected ? this.strip.offsetTop : this.nextBtn.offsetTop) + pad),
       left: this.win.clientWidth * 0.02,
       right: this.win.clientWidth * 0.02,
     };
@@ -197,13 +230,18 @@ export class Hud {
     return this.win.classList.contains('show');
   }
 
-  showWin({ title, sub, next, onNext }) {
+  /** `strip`: the chapter strip of the result screen (ui/chapters.js resultStrip), shown above the button. */
+  showWin({ title, sub, next, onNext, strip = null }) {
+    if (this.strip) this.strip.remove();
+    this.strip = strip ? strip.node : null;
+    if (this.strip) this.win.insertBefore(this.strip, this.nextBtn);
     this.winTitle.textContent = title;
     this.winSub.textContent = sub || '';
     this.nextBtn.textContent = next || 'Next Level';
     this.nextBtn.onclick = onNext;
     this.quiet(true);
     this.win.classList.add('show');
+    if (strip) strip.start();
   }
 
   showLose({ title, onRetry, onClose }) {
@@ -224,5 +262,6 @@ export class Hud {
     this.win.remove();
     this.lose.remove();
     if (this.card) this.card.remove();
+    if (this.deck) this.deck.dispose();
   }
 }

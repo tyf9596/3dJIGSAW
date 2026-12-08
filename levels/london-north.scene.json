@@ -1,12 +1,12 @@
 {
   "note": "Written by tools/city/london.py from the plan of the whole city. Edit the plan, not this file.",
   "faces": {
-    "T": {"name": "The Zoo & Regent's Park", "blurb": "London Zoo opened in Regent's Park in 1828. Its penguin pool of 1934, with two spiral ramps, is one of the city's first modern buildings.", "ground": "water", "edge": "#b9aa8f"},
-    "F": {"name": "Baker Street", "blurb": "221B Baker Street never existed when the stories were written: the street did not run that far. The detective kept his tobacco in a Persian slipper and his letters pinned to the mantelpiece with a jack-knife.", "ground": "#7a4428", "edge": "#4e2a18"},
-    "B": {"name": "Hampstead Heath", "blurb": "From the top of Parliament Hill the whole of London lies laid out to the south. People swim in the Heath's ponds all year round, ice and all; Kenwood House keeps a Rembrandt on its walls.", "ground": "water", "edge": "#b9aa8f"},
-    "L": {"name": "Lord's & Little Venice", "blurb": "Lord's has been the home of cricket since 1814. Little Venice is the pool where the Regent's Canal meets the Grand Union, lined with painted narrowboats.", "ground": "water", "edge": "#b9aa8f"},
-    "R": {"name": "Camden Lock", "blurb": "Camden's twin locks lift boats on their way to the Thames. The market by the lock began in 1974 with sixteen stalls and grew into a weekend city of its own.", "ground": "water", "edge": "#b9aa8f"},
-    "D": {"name": "Rain Again", "blurb": "London is not the rainiest city in Britain, nor even in England, but it has made the umbrella, the bowler and the wellington its own.", "ground": "#b9b4ad", "edge": "#8a857e"}
+    "T": {"name": "The Zoo & Regent's Park", "blurb": "London Zoo opened in Regent's Park in 1828. Its penguin pool of 1934, with two spiral ramps, is one of the city's first modern buildings.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/ldn-zoo.jpg"},
+    "F": {"name": "Baker Street", "blurb": "221B Baker Street never existed when the stories were written: the street did not run that far. The detective kept his tobacco in a Persian slipper and his letters pinned to the mantelpiece with a jack-knife.", "ground": "#7a4428", "edge": "#4e2a18", "image": "assets/cards/ldn-bakerst.jpg"},
+    "B": {"name": "Hampstead Heath", "blurb": "From the top of Parliament Hill the whole of London lies laid out to the south. People swim in the Heath's ponds all year round, ice and all; Kenwood House keeps a Rembrandt on its walls.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/ldn-hampstead.jpg"},
+    "L": {"name": "Lord's & Little Venice", "blurb": "Lord's has been the home of cricket since 1814. Little Venice is the pool where the Regent's Canal meets the Grand Union, lined with painted narrowboats.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/ldn-lords.jpg"},
+    "R": {"name": "Camden Lock", "blurb": "Camden's twin locks lift boats on their way to the Thames. The market by the lock began in 1974 with sixteen stalls and grew into a weekend city of its own.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/ldn-camden.jpg"},
+    "D": {"name": "Rain Again", "blurb": "London is not the rainiest city in Britain, nor even in England, but it has made the umbrella, the bowler and the wellington its own.", "ground": "#b9b4ad", "edge": "#8a857e", "image": "assets/cards/ldn-rain.jpg"}
   },
   "scene": [
     {"kind": "land", "x": 0.0, "z": 0.0, "rotation": 0, "args": {"points": [[-1.0, -0.43], [-1.0, 0.0], [0.0, 0.0], [0.0, -0.43]], "color": "#efe4cf"}},

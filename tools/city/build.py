@@ -30,6 +30,7 @@ import traceback
 
 from shapely.geometry import LineString, Point, Polygon, box as sbox
 from shapely.ops import unary_union
+from engine import card_for  # noqa: E402  (tools/city/cards.json)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
@@ -905,8 +906,9 @@ def write(only=None):
             if f.level != key:
                 continue
             entry = {'name': f.name, 'blurb': f.blurb, 'ground': f.ground, 'edge': f.edge}
-            if f.image:
-                entry['image'] = f.image
+            image = f.image or card_for(level['file'], f.face)
+            if image:
+                entry['image'] = image
             faces[f.face] = entry
         for f in sorted((f for f in FACES if f.level == key), key=lambda f: 'TFBLRD'.index(f.face)):
             dx, dz = AT[f.face][0] * 2, AT[f.face][1] * 2

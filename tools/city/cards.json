@@ -1,0 +1,96 @@
+{
+ "paris-south.scene.json": {
+  "L": "assets/cards/clay.jpg"
+ },
+ "paris-north.scene.json": {
+  "B": "assets/cards/bleus.jpg"
+ },
+ "paris-versailles.scene.json": {
+  "T": "assets/cards/versailles-chateau.jpg",
+  "F": "assets/cards/versailles-orangerie.jpg",
+  "B": "assets/cards/longchamp.jpg",
+  "L": "assets/cards/versailles-canal.jpg",
+  "R": "assets/cards/versailles-acclimatation.jpg",
+  "D": "assets/cards/versailles-hameau.jpg"
+ },
+ "london-westminster.scene.json": {
+  "T": "assets/cards/ldn-bigben.jpg",
+  "F": "assets/cards/ldn-southbank.jpg",
+  "B": "assets/cards/ldn-palace.jpg",
+  "L": "assets/cards/ldn-abbey.jpg",
+  "R": "assets/cards/ldn-embankment.jpg",
+  "D": "assets/cards/ldn-tea.jpg"
+ },
+ "london-city.scene.json": {
+  "T": "assets/cards/ldn-stpauls.jpg",
+  "F": "assets/cards/ldn-shard.jpg",
+  "B": "assets/cards/ldn-leadenhall.jpg",
+  "L": "assets/cards/ldn-globe.jpg",
+  "R": "assets/cards/ldn-towerbridge.jpg",
+  "D": "assets/cards/ldn-pub.jpg"
+ },
+ "london-kensington.scene.json": {
+  "T": "assets/cards/ldn-serpentine.jpg",
+  "F": "assets/cards/ldn-chelsea.jpg",
+  "B": "assets/cards/ldn-nottinghill.jpg",
+  "L": "assets/cards/ldn-alberthall.jpg",
+  "R": "assets/cards/ldn-wellington.jpg",
+  "D": "assets/cards/ldn-battersea.jpg"
+ },
+ "london-westend.scene.json": {
+  "T": "assets/cards/ldn-coventgarden.jpg",
+  "F": "assets/cards/ldn-theatreland.jpg",
+  "B": "assets/cards/ldn-stpancras.jpg",
+  "L": "assets/cards/ldn-oxfordst.jpg",
+  "R": "assets/cards/ldn-museum.jpg",
+  "D": "assets/cards/ldn-trafalgar.jpg"
+ },
+ "london-north.scene.json": {
+  "T": "assets/cards/ldn-zoo.jpg",
+  "F": "assets/cards/ldn-bakerst.jpg",
+  "B": "assets/cards/ldn-hampstead.jpg",
+  "L": "assets/cards/ldn-lords.jpg",
+  "R": "assets/cards/ldn-camden.jpg",
+  "D": "assets/cards/ldn-rain.jpg"
+ },
+ "london-south.scene.json": {
+  "T": "assets/cards/ldn-kew.jpg",
+  "F": "assets/cards/ldn-strawberries.jpg",
+  "B": "assets/cards/ldn-brixton.jpg",
+  "L": "assets/cards/ldn-hamptoncourt.jpg",
+  "R": "assets/cards/ldn-crystalpalace.jpg",
+  "D": "assets/cards/ldn-richmond.jpg"
+ },
+ "london-greenwich.scene.json": {
+  "T": "assets/cards/ldn-cuttysark.jpg",
+  "F": "assets/cards/ldn-observatory.jpg",
+  "B": "assets/cards/ldn-canarywharf.jpg",
+  "L": "assets/cards/ldn-wapping.jpg",
+  "R": "assets/cards/ldn-barrier.jpg",
+  "D": "assets/cards/ldn-longitude.jpg"
+ },
+ "newyork-manhattan.scene.json": {
+  "T": "assets/cards/ny-empire.jpg",
+  "F": "assets/cards/ny-liberty.jpg",
+  "B": "assets/cards/ny-centralpark.jpg",
+  "L": "assets/cards/ny-timessquare.jpg",
+  "R": "assets/cards/ny-brooklynbridge.jpg",
+  "D": "assets/cards/ny-jigsaw.jpg"
+ },
+ "japan-tokyo.scene.json": {
+  "T": "assets/cards/tk-tower.jpg",
+  "F": "assets/cards/tk-shibuya.jpg",
+  "B": "assets/cards/tk-sumo.jpg",
+  "L": "assets/cards/tk-fuji.jpg",
+  "R": "assets/cards/tk-asakusa.jpg",
+  "D": "assets/cards/tk-sushi.jpg"
+ },
+ "japan-kyoto.scene.json": {
+  "T": "assets/cards/ky-kinkaku.jpg",
+  "F": "assets/cards/ky-deer.jpg",
+  "B": "assets/cards/ky-castle.jpg",
+  "L": "assets/cards/ky-bamboo.jpg",
+  "R": "assets/cards/ky-gates.jpg",
+  "D": "assets/cards/ky-tea.jpg"
+ }
+}

@@ -86,6 +86,9 @@ def data_files():
                 files['levels/' + scene] = read('levels/' + scene)
         if city.get('file'):
             files['levels/' + city['file']] = read('levels/' + city['file'])
+    # The opening comic (src/ui/comic.js) and its pictures.
+    if (ROOT / 'levels/comic.json').is_file():
+        files['levels/comic.json'] = read('levels/comic.json')
     used = set()
     files = {k: with_pictures(v, used) for k, v in files.items()}
     return files, used

@@ -4,7 +4,7 @@
     "T": {"name": "La Pâtisserie", "blurb": "Two almond shells and a filling: the Parisian macaron comes in every colour.", "ground": "#bfeede", "edge": "#84c7ad", "image": "assets/cards/patisserie.jpg"},
     "F": {"name": "Pétanque", "blurb": "Steel boules, one little wooden jack, and a long argument about which is closest.", "ground": "#4fc843", "edge": "#2f8f3f", "image": "assets/cards/petanque.jpg"},
     "B": {"name": "Le Cinéma", "blurb": "The first film show with a paying audience was held in Paris, in December 1895.", "ground": "#7b6bd0", "edge": "#5547a3", "image": "assets/cards/cinema.jpg"},
-    "L": {"name": "Terre Battue", "blurb": "Every spring the west of Paris stops for two weeks of tennis on red clay.", "ground": "#e0703a", "edge": "#b4532a"},
+    "L": {"name": "Terre Battue", "blurb": "Every spring the west of Paris stops for two weeks of tennis on red clay.", "ground": "#e0703a", "edge": "#b4532a", "image": "assets/cards/clay.jpg"},
     "R": {"name": "The Observatory", "blurb": "The Paris meridian runs through this observatory, founded in 1667.", "ground": "#62d24a", "edge": "#3a9a3c", "image": "assets/cards/observatory.jpg"},
     "D": {"name": "Saint-Ouen Flea Market", "blurb": "One of the largest antiques markets in the world.", "ground": "#ead9bc", "edge": "#b9a37f", "image": "assets/cards/fleamarket.jpg"}
   },

@@ -117,6 +117,13 @@ Syntax check: `node --input-type=module --check < src/three/props/FILE.js`.
 
 ## A browser of your own: `tools/shot.mjs`
 
+> **Switched off on 2026-12-08. Do not use it, and do not start Chrome or Edge any other way.**
+> Each run started Chrome with a new profile; a Chrome with no saved answer tries a logon with an
+> empty password to see whether the Windows account has one, which Windows records as a failed
+> logon. Hundreds of runs locked the user's Windows account several times. Take stills in the
+> app's Browser pane, in a tab of your own (see "Checking" in `docs/london.md`), and keep the
+> number of page loads down: one load, several stills.
+
 The Browser pane has only a handful of tabs, and several workers on one tab spoil each other's
 stills. Use the headless browser instead: every call is a browser of its own, nobody else can
 disturb it, and it needs no tab.

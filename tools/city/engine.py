@@ -174,6 +174,22 @@ def split_holes(poly):
     return [q for part in parts for p in polys(part) for q in split_holes(p)]
 
 
+
+# ------------------------------------------------------------------ card pictures
+#
+# tools/city/cards.json: scene file -> face -> picture, for faces whose module gives none. A
+# picture is used only once its file exists, so the list can name pictures still being made.
+_CARDS = None
+
+
+def card_for(scene_file, face):
+    global _CARDS
+    if _CARDS is None:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cards.json')
+        _CARDS = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
+    image = (_CARDS.get(scene_file) or {}).get(face)
+    return image if image and os.path.exists(os.path.join(ROOT, image)) else None
+
 # ------------------------------------------------------------------ panels
 
 class Panel:
@@ -367,8 +383,9 @@ class City:
             wet = any(q.water for q in panels if q.panel[0] == face)
             entry = {'name': meta['name'], 'blurb': meta.get('blurb', ''), 'ground': 'water' if wet else meta.get('ground', '#efe4cf'),
                      'edge': meta.get('edge', '#b9aa8f')}
-            if meta.get('image'):
-                entry['image'] = meta['image']
+            image = meta.get('image') or card_for(level['file'], face)
+            if image:
+                entry['image'] = image
             faces[face] = entry
         note = f'Written by tools/city/{self.name}.py from the plan of the whole city. Edit the plan, not this file.'
         path = os.path.join(ROOT, 'levels', level['file'])

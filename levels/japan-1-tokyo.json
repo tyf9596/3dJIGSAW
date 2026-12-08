@@ -1,0 +1,34 @@
+{
+  "order": 1,
+  "name": "Tokyo",
+  "payload": {
+    "shape": "cube",
+    "title": "Tokyo",
+    "slot": [
+      0,
+      0
+    ],
+    "seed": 23,
+    "waves": [
+      [
+        "T",
+        "F"
+      ],
+      [
+        "L",
+        "R"
+      ],
+      [
+        "B",
+        "D"
+      ]
+    ],
+    "mix": [
+      0,
+      1,
+      1
+    ],
+    "prompt": "A new country! Follow the train.",
+    "sceneFile": "japan-tokyo.scene.json"
+  }
+}

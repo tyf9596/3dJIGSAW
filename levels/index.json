@@ -1,6 +1,23 @@
 {
   "cities": [
     {
+      "id": "newyork",
+      "name": "New York",
+      "file": "newyork-squares.json",
+      "levels": [
+        "newyork-1-manhattan.json"
+      ]
+    },
+    {
+      "id": "japan",
+      "name": "Tokyo & Kyoto",
+      "file": "japan-squares.json",
+      "levels": [
+        "japan-1-tokyo.json",
+        "japan-2-kyoto.json"
+      ]
+    },
+    {
       "id": "paris",
       "name": "Paris",
       "file": "paris-squares.json",

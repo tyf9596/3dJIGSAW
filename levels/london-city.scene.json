@@ -1,12 +1,12 @@
 {
   "note": "Written by tools/city/london.py from the plan of the whole city. Edit the plan, not this file.",
   "faces": {
-    "T": {"name": "St Paul's & London Bridge", "blurb": "Wren built St Paul's after the Great Fire of 1666, which began in a baker's in Pudding Lane. The Monument stands 202 feet from where the fire started, and is 202 feet tall.", "ground": "water", "edge": "#b9aa8f"},
-    "F": {"name": "The Shard & Borough Market", "blurb": "Borough Market has fed London for a thousand years, under the railway into London Bridge. The Shard above it is 310 metres of glass.", "ground": "#efe4cf", "edge": "#b9aa8f"},
-    "B": {"name": "Bank & Leadenhall Market", "blurb": "The Bank of England shows the street no windows: its wall was built to keep the gold safe. Leadenhall has been a market since the 1300s; the gilt grasshopper on the Royal Exchange is a merchant's crest.", "ground": "#efe4cf", "edge": "#b9aa8f"},
-    "L": {"name": "Bankside & the Globe", "blurb": "Shakespeare's Globe is round, timbered and open to the sky; the groundlings stand in the yard. The power station beside it is now a gallery of modern art.", "ground": "water", "edge": "#b9aa8f"},
-    "R": {"name": "Tower Bridge & the Tower", "blurb": "The bascules of Tower Bridge still lift for tall ships. Six ravens are kept at the Tower: the story goes that if they ever leave, the kingdom will fall.", "ground": "water", "edge": "#b9aa8f"},
-    "D": {"name": "The Pub", "blurb": "Last orders! The landlord rings the bell behind the bar a little before closing time.", "ground": "#7a3b26", "edge": "#4a2216"}
+    "T": {"name": "St Paul's & London Bridge", "blurb": "Wren built St Paul's after the Great Fire of 1666, which began in a baker's in Pudding Lane. The Monument stands 202 feet from where the fire started, and is 202 feet tall.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/ldn-stpauls.jpg"},
+    "F": {"name": "The Shard & Borough Market", "blurb": "Borough Market has fed London for a thousand years, under the railway into London Bridge. The Shard above it is 310 metres of glass.", "ground": "#efe4cf", "edge": "#b9aa8f", "image": "assets/cards/ldn-shard.jpg"},
+    "B": {"name": "Bank & Leadenhall Market", "blurb": "The Bank of England shows the street no windows: its wall was built to keep the gold safe. Leadenhall has been a market since the 1300s; the gilt grasshopper on the Royal Exchange is a merchant's crest.", "ground": "#efe4cf", "edge": "#b9aa8f", "image": "assets/cards/ldn-leadenhall.jpg"},
+    "L": {"name": "Bankside & the Globe", "blurb": "Shakespeare's Globe is round, timbered and open to the sky; the groundlings stand in the yard. The power station beside it is now a gallery of modern art.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/ldn-globe.jpg"},
+    "R": {"name": "Tower Bridge & the Tower", "blurb": "The bascules of Tower Bridge still lift for tall ships. Six ravens are kept at the Tower: the story goes that if they ever leave, the kingdom will fall.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/ldn-towerbridge.jpg"},
+    "D": {"name": "The Pub", "blurb": "Last orders! The landlord rings the bell behind the bar a little before closing time.", "ground": "#7a3b26", "edge": "#4a2216", "image": "assets/cards/ldn-pub.jpg"}
   },
   "scene": [
     {"kind": "land", "x": 0.0, "z": 0.0, "rotation": 0, "args": {"points": [[-1.0, -0.253], [-0.632, -0.2], [-0.378, -0.174], [-0.251, -0.166], [0.0, -0.16], [0.0, -1.0], [-1.0, -1.0]], "color": "#efe4cf"}},

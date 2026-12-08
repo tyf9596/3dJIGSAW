@@ -12,6 +12,8 @@ import { bakeCells } from '../levels.js';
 import { tileKeys, identity, isHome, isSolved } from '../logic/jigsaw.js';
 import { findChunks, chunkAt, moveChunk } from '../logic/chunks.js';
 import { makeLayout, faceSolved, scrambleFaces } from '../logic/cube.js';
+import { chaptersOf, resultStrip } from '../ui/chapters.js';
+import { comicSeen, loadComic, playComic } from '../ui/comic.js';
 
 export class CubeScene extends GameplayScene {
   createLayer(root, config) {
@@ -65,18 +67,21 @@ export class CubeScene extends GameplayScene {
     this.done = FACES.map(() => false);
     this.chunks = [];
     this.chunkSize = new Map();
+    this.stray = null;
+    if (this.tipUp) this.hideTip();
+    if (!this.strayClock) {
+      let last = performance.now();
+      this.strayClock = setInterval(() => {
+        const now = performance.now();
+        this.strayTick(Math.min(1, (now - last) / 1000));
+        last = now;
+      }, 250);
+    }
     this.fx.clear();
     this.hud.hideOverlays();
     this.hud.hideCard();
     this.hud.setLevel(name, payload.prompt);
-    this.hud.setLevels(
-      this.levels.map((level) => ({
-        name: level.name,
-        tag: [level.payload.solid === 'cube' ? '' : level.payload.solid, level.payload.style].filter(Boolean).join(' · '),
-        group: this.cityName(level),
-      })),
-      this.levelIndex, (i) => this.goToLevel(i),
-    );
+    this.hud.setChapters(chaptersOf(this.levels, this.cities, this.levelIndex, false), this.levelIndex, (i) => this.goToLevel(i));
     if (viaMap) this.layer.setInsets(this.currentInsets(), 0.6);
     else this.layout();
     this.layer.setLevel(payload, this.order, this.baked, this.solid, { flat: viaMap });
@@ -90,11 +95,29 @@ export class CubeScene extends GameplayScene {
   /** The level's bare cube arrives (folded up out of the flat city, after the first level), then its first wave. */
   async open(from) {
     const run = this.run;
+    // The very first time the game is played, the story comes first, as a comic over the stage.
+    if (from == null && this.comicDue()) {
+      this.comicShown = true;
+      await playComic(this.root, await loadComic());
+      if (run !== this.run) return;
+    }
     if (from == null) await this.layer.intro();
     else await this.layer.enterLevel(this.cityLevels, this.district.indexOf(from), this.cityAt, this.waves[0] || []);
     if (run !== this.run) return;
     await this.nextWave();
     if (run === this.run && this.wave < this.waves.length) this.busy = false;
+  }
+
+  /**
+   * Whether the opening comic plays now: on the first level, once per device (?comic plays it
+   * again; ?level=N or a shared #level-N link starts without it), never twice in one visit.
+   */
+  comicDue() {
+    if (this.comicShown || this.levelIndex !== 0) return false;
+    const params = new URLSearchParams(location.search);
+    if (params.has('comic')) return true;
+    if (params.has('level') || /^#level-/.test(location.hash)) return false;
+    return !comicSeen();
   }
 
   /** The levels of the city this level is a piece of, as places in the list of all levels. */
@@ -146,6 +169,7 @@ export class CubeScene extends GameplayScene {
     }
     this.refreshHud();
     this.refreshChunks();
+    this.watchStray(true);
     await this.layer.delay(0.7 + n * 0.07);
   }
 
@@ -168,6 +192,7 @@ export class CubeScene extends GameplayScene {
     }
     this.refreshHud();
     this.refreshChunks();
+    this.watchStray(true);
   }
 
   /**
@@ -212,6 +237,7 @@ export class CubeScene extends GameplayScene {
       return;
     }
     const pos = hit.pos;
+    this.strayTap(pos);
     if (this.locked[pos]) {
       this.layer.shake(pos);
       return;
@@ -282,13 +308,154 @@ export class CubeScene extends GameplayScene {
   async afterSwap(positions) {
     const run = this.run;
     this.refreshChunks(true);
-    for (const face of new Set(positions.map((pos) => this.solid.faceOf(pos)))) {
+    // A face put together right but in the wrong place goes home by itself: the player should
+    // never have to guess which face a picture belongs on.
+    const sent = await this.sendHome();
+    if (run !== this.run) return;
+    this.watchStray(true);
+    for (const face of new Set([...positions, ...sent].map((pos) => this.solid.faceOf(pos)))) {
       if (this.done[face] || !this.inPlay.includes(face) || !faceSolved(this.order, this.keys, face, this.solid)) continue;
       this.done[face] = true;
       await this.faceDone(face);
       if (run !== this.run) return;
     }
     if (this.inPlay.length && this.inPlay.every((face) => this.done[face])) await this.nextWave();
+  }
+
+  /**
+   * Faces whose whole picture lies finished on another face of the wave: each such picture hops,
+   * then flies as one piece to its own face, and the tiles there go back the other way. Returns
+   * the positions that changed.
+   */
+  async sendHome() {
+    const run = this.run;
+    const touched = [];
+    for (let round = 0; round < this.solid.faces.length; round++) {
+      const found = this.wrongPlace();
+      if (!found) break;
+      const { chunk, result } = found;
+      this.layer.hopChunk(chunk);
+      for (const pos of chunk) {
+        if (!this.layer.facesCamera(pos)) continue;
+        const p = this.layer.projectTile(pos);
+        this.fx.sparkle(p.x, p.y, 6);
+      }
+      await this.layer.delay(0.45);
+      if (run !== this.run) return touched;
+      await this.layer.carry(result.moves, chunk.length);
+      if (run !== this.run) return touched;
+      this.order = result.order;
+      for (const [, to] of result.moves) {
+        touched.push(to);
+        if (this.locked[to] || !isHome(this.order, this.keys, to)) continue;
+        this.locked[to] = true;
+        this.layer.lock(to, true);
+        if (!this.layer.facesCamera(to)) continue;
+        const p = this.layer.projectTile(to);
+        this.fx.sparkle(p.x, p.y);
+      }
+      this.refreshChunks();
+    }
+    return touched;
+  }
+
+  /**
+   * A face of the wave covered by one chunk that is the complete picture of another face of the
+   * wave, with the move that takes it home; null when there is none.
+   */
+  wrongPlace() {
+    for (const face of this.inPlay) {
+      const own = this.solid.positionsOf(face);
+      const chunk = this.chunks.find((c) => c.length === own.length && own.every((pos) => c.includes(pos)));
+      if (!chunk) continue;
+      const homes = new Set(chunk.map((pos) => this.solid.faceOf(this.order[pos])));
+      if (homes.size !== 1) continue;
+      const home = [...homes][0];
+      if (home === face || !this.inPlay.includes(home) || this.done[home]) continue;
+      const anchor = chunk[0];
+      const result = moveChunk(this.order, this.solid, chunk, anchor, this.order[anchor], this.locked);
+      if (!result) continue;
+      const landed = result.moves.filter(([from]) => chunk.includes(from)).map(([, to]) => to);
+      if (!landed.every((pos) => isHome(result.order, this.keys, pos))) continue;
+      return { chunk, result };
+    }
+    return null;
+  }
+
+  // ---------------------------------------------------------------- the last piece is elsewhere
+
+  /**
+   * A face of the wave with every piece home but one: the piece it still needs is on another face.
+   * Returns that face, or -1.
+   */
+  strayFace() {
+    for (const face of this.inPlay) {
+      if (this.done[face]) continue;
+      const own = this.solid.positionsOf(face);
+      if (own.filter((pos) => !this.locked[pos]).length === 1) return face;
+    }
+    return -1;
+  }
+
+  /** Whether this chapter has shown its tip already (once per chapter, kept between visits). */
+  tipSeen(mark = false) {
+    const key = `jigsaw3d.strayTip.${this.level.city || ''}`;
+    if (!this.tipsShown) this.tipsShown = new Set();
+    if (mark) {
+      this.tipsShown.add(key);
+      try { localStorage.setItem(key, '1'); } catch (e) { /* private window: memory only */ }
+      return true;
+    }
+    if (this.tipsShown.has(key)) return true;
+    try { return localStorage.getItem(key) === '1'; } catch (e) { return false; }
+  }
+
+  /**
+   * The first time in a chapter that a face waits for a piece lying on another face, a player
+   * who has not found it after ten seconds, or who keeps tapping that same face, gets a tip at
+   * the top. Called after every move (`changed`) and on a timer.
+   */
+  watchStray(changed = false) {
+    const face = this.strayFace();
+    if (face < 0) {
+      this.stray = null;
+      if (this.tipUp) this.hideTip();
+      return;
+    }
+    if (changed || !this.stray || this.stray.face !== face) this.stray = { face, time: this.stray && this.stray.face === face ? this.stray.time : 0, taps: 0 };
+  }
+
+  strayTick(dt) {
+    if (!this.stray || this.tipUp || this.state !== 'playing' || this.busy || this.hud.cardShown) return;
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+    if (this.tipSeen()) return;
+    this.stray.time += dt;
+    if (this.stray.time >= 10) this.showTip();
+  }
+
+  /** A tap at `pos`: taps that keep landing on the face that waits count towards the tip. */
+  strayTap(pos) {
+    if (!this.stray || this.tipUp || this.tipSeen()) return;
+    if (this.solid.faceOf(pos) !== this.stray.face) {
+      this.stray.taps = 0;
+      return;
+    }
+    this.stray.taps += 1;
+    if (this.stray.taps >= 3) this.showTip();
+  }
+
+  showTip() {
+    this.tipSeen(true);
+    this.tipUp = true;
+    this.hud.showTip('The last piece may be on another face. Turn the cube!');
+    clearTimeout(this.tipTimer);
+    this.tipTimer = setTimeout(() => this.hideTip(), 6000);
+  }
+
+  hideTip() {
+    clearTimeout(this.tipTimer);
+    this.tipUp = false;
+    this.hud.hideTip();
   }
 
   /** A face has just been completed: a close-up of it, and a note saying what it is. */
@@ -348,11 +515,15 @@ export class CubeScene extends GameplayScene {
     const city = this.cityName() || 'the city';
     // After a city's last piece the game goes on to the next city, or starts over after the last.
     const after = this.levels[this.levelIndex + 1];
+    // Where the player stands among the chapters, and what opens next.
+    const chapters = chaptersOf(this.levels, this.cities, this.levelIndex, true);
+    this.hud.setChapters(chapters, this.levelIndex, (i) => this.goToLevel(i));
     this.hud.showWin({
-      title: whole ? `${city.toUpperCase()} IS WHOLE!` : this.config.winTitle || 'AMAZING!',
+      title: whole ? `${city.toUpperCase()} ${/ & | and /.test(city) ? 'ARE' : 'IS'} MENDED!` : this.config.winTitle || 'AMAZING!',
       sub: `${done} of ${this.cityLevels.length} pieces of ${city} · ${this.moves} ${this.moves === 1 ? 'move' : 'moves'}`,
       next: !after ? 'Play Again' : whole && this.cityName(after) ? `On to ${this.cityName(after)}` : 'Next Level',
       onNext: () => this.advance(),
+      strip: resultStrip(chapters, this.levelIndex),
     });
     this.layer.setInsets(this.currentInsets(), 0.45);
   }

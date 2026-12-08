@@ -1,0 +1,31 @@
+{
+  "order": 2,
+  "name": "Kyoto",
+  "payload": {
+    "shape": "cube",
+    "title": "Kyoto",
+    "slot": [
+      -2,
+      -1
+    ],
+    "seed": 29,
+    "waves": [
+      [
+        "T",
+        "R",
+        "F"
+      ],
+      [
+        "L",
+        "B",
+        "D"
+      ]
+    ],
+    "mix": [
+      1,
+      1
+    ],
+    "prompt": "Three faces at a time now.",
+    "sceneFile": "japan-kyoto.scene.json"
+  }
+}

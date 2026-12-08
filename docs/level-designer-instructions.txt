@@ -1,0 +1,33 @@
+GAME: a 3D jigsaw on a cube. Each face is 2x2 tiles (4 pieces, 24 per cube). Tap a piece, then tap where it goes: the two swap. A piece in its right place locks. Pieces that fit side by side join into a chunk and move as one. Faces come in waves; the cube can be turned freely. When all 6 faces are done the cube unfolds into a flat map, and the levels of one chapter tile together into one flat city.
+
+KEEP: the cube, 4 pieces per face, waves, chunks, the unfold, and the chapter = city structure. A face finished on the wrong face is moved home automatically; that rule stays.
+
+CONTENT OF A LEVEL
+- Every face shows ONE recognisable subject of its city (a landmark, a park, a market, or an oversized local food or culture still life), not generic filler.
+- Each face must read in one second from its 4 tiles alone. Big shapes cross the middle of the face (both seams), so every piece shows part of the subject. No piece may be plain grass or plain paving.
+- No two faces of one level use the same subject. No face is one object repeated (rows of identical trees, houses or lamps).
+- Roads, rivers and rail lines continue from face to face and between neighbouring levels of the same city, so the player can see which edges belong together.
+- Each face has a short English name (2-5 words) and a one-sentence fun fact.
+- No letters, digits or written characters on any model; no logos or brand names. Every word shown in the game is English.
+
+DIFFICULTY CURVE (60+ levels)
+Use waves (which faces are in play together) and mix (how many pieces stray onto other faces of the same wave) as the main dials:
+- Levels 1-3: three waves of 2 faces, mix 0. Teach turning the cube.
+- Levels 4-10: two waves of 3 faces, mix 0-1.
+- Levels 11-20: waves of 4 then 2 faces, mix 1-3.
+- Levels 21-35: waves of 4+2 or all 6 at once, mix 3-6.
+- Levels 36+: all 6 faces at once, mix 6-10; mix in brick levels (a 2-cube-long solid with double faces), about one in every 6-8 levels.
+- Never raise both dials at once from one level to the next. After every 4-5 harder levels add one easier "breather" level.
+- The first level of each new chapter is a little easier than the last level of the chapter before.
+- Pieces that look identical are allowed but count as the same piece; avoid faces where 2 or more tiles look the same.
+
+CHAPTERS
+- One chapter per city, in this order of feel: New York (1 level, the tutorial), Tokyo & Kyoto, Paris, London; then add new world cities (e.g. Rome, Istanbul, Rio, Cairo, Sydney, New Delhi, Mexico City, Bangkok), each 4-8 levels.
+- A chapter name is its city name (or two city names joined with "&").
+- The levels of a chapter must fit side by side into one flat city map with no overlaps; the city's river or main avenue runs through several of its levels.
+- Show the first new mechanic of a chapter (more faces at once, strays, the brick) in a level with a prompt line at the top, e.g. "Three faces at a time now." or "Some pieces have wandered to other faces."
+
+CHECKS
+- Every level solvable: every piece's home exists, and no wave starts already solved.
+- A wave never starts with a face already finished, and never with a face complete but on the wrong face.
+- With mix > 0, at least one piece of each wave really sits on another face.

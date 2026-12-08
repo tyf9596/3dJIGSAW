@@ -1,12 +1,12 @@
 {
   "note": "Written by tools/city/versailles.py from the plan of the whole city. Edit the plan, not this file.",
   "faces": {
-    "T": {"name": "Château de Versailles", "blurb": "Louis XIV made his father's hunting lodge the seat of France: the court moved in for good in 1682, and the Hall of Mirrors has 357 of them.", "ground": "#f1e3c2", "edge": "#b9aa8f"},
-    "F": {"name": "Les Jardins & l'Orangerie", "blurb": "A thousand orange trees, palms and pomegranates winter in the Orangerie and stand out in their tubs all summer. When the fountains play, the Grandes Eaux, the frogs of Latona spit one after another.", "ground": "water", "edge": "#c9b48a"},
-    "B": {"name": "Longchamp", "blurb": "The racecourse in the Bois de Boulogne opened in 1857. The windmill by the track is older than all of it: it is what is left of an abbey.", "ground": "water", "edge": "#5fa84e"},
-    "L": {"name": "Le Grand Canal", "blurb": "The Grand Canal is a cross of water 1,670 metres long, dug from 1668. The King kept gondolas on it, a present from the Doge of Venice.", "ground": "water", "edge": "#b9aa8f"},
-    "R": {"name": "Jardin d'Acclimatation", "blurb": "The children's garden of the Bois opened in 1860, and its little train has carried them in from the Porte Maillot since 1878.", "ground": "water", "edge": "#b9aa8f"},
-    "D": {"name": "Le Hameau de la Reine", "blurb": "Marie-Antoinette had a make-believe village built round a pond in 1783: a mill, a dairy, a dovecote, a working farm. The sheep wore ribbons.", "ground": "water", "edge": "#8a9c5a"}
+    "T": {"name": "Château de Versailles", "blurb": "Louis XIV made his father's hunting lodge the seat of France: the court moved in for good in 1682, and the Hall of Mirrors has 357 of them.", "ground": "#f1e3c2", "edge": "#b9aa8f", "image": "assets/cards/versailles-chateau.jpg"},
+    "F": {"name": "Les Jardins & l'Orangerie", "blurb": "A thousand orange trees, palms and pomegranates winter in the Orangerie and stand out in their tubs all summer. When the fountains play, the Grandes Eaux, the frogs of Latona spit one after another.", "ground": "water", "edge": "#c9b48a", "image": "assets/cards/versailles-orangerie.jpg"},
+    "B": {"name": "Longchamp", "blurb": "The racecourse in the Bois de Boulogne opened in 1857. The windmill by the track is older than all of it: it is what is left of an abbey.", "ground": "water", "edge": "#5fa84e", "image": "assets/cards/longchamp.jpg"},
+    "L": {"name": "Le Grand Canal", "blurb": "The Grand Canal is a cross of water 1,670 metres long, dug from 1668. The King kept gondolas on it, a present from the Doge of Venice.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/versailles-canal.jpg"},
+    "R": {"name": "Jardin d'Acclimatation", "blurb": "The children's garden of the Bois opened in 1860, and its little train has carried them in from the Porte Maillot since 1878.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/versailles-acclimatation.jpg"},
+    "D": {"name": "Le Hameau de la Reine", "blurb": "Marie-Antoinette had a make-believe village built round a pond in 1783: a mill, a dairy, a dovecote, a working farm. The sheep wore ribbons.", "ground": "water", "edge": "#8a9c5a", "image": "assets/cards/versailles-hameau.jpg"}
   },
   "scene": [
     {"kind": "patch", "x": 0.0, "z": 0.0, "rotation": 0, "args": {"points": [[-0.2, -0.11], [-0.2, 0.0], [0.0, 0.0], [0.0, -0.11]], "color": "#dcc59c", "h": 0.004}},

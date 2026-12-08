@@ -1,0 +1,244 @@
+{
+ "_about": "The opening comic, played before level 1 the first time the game starts (src/ui/comic.js). Page units: x 0..100 across, y 0..177.8 down (9:16); fx, fy: the point of the picture kept in view. Pictures are 896x1200.",
+ "image": {
+  "w": 896,
+  "h": 1200
+ },
+ "done": "Let’s mend it!",
+ "pages": [
+  [
+   {
+    "img": "assets/comic/p1.jpg",
+    "pts": [
+     [
+      4,
+      11
+     ],
+     [
+      96,
+      11
+     ],
+     [
+      96,
+      55
+     ],
+     [
+      4,
+      63
+     ]
+    ],
+    "fx": 0.5,
+    "fy": 0.42,
+    "say": [
+     {
+      "cap": "New York. Late at night.",
+      "x": 6,
+      "y": 13.5,
+      "r": -2
+     },
+     {
+      "text": "Just one more piece...",
+      "x": 54,
+      "y": 16,
+      "tail": "dl"
+     }
+    ]
+   },
+   {
+    "img": "assets/comic/p2.jpg",
+    "pts": [
+     [
+      4,
+      66.5
+     ],
+     [
+      62,
+      61.5
+     ],
+     [
+      50,
+      170
+     ],
+     [
+      4,
+      170
+     ]
+    ],
+    "fx": 0.62,
+    "fy": 0.45,
+    "say": [
+     {
+      "text": "Hee hee! Let’s shuffle things up!",
+      "x": 7,
+      "y": 72,
+      "tail": "dr",
+      "witch": true
+     },
+     {
+      "text": "Hey! My city!",
+      "x": 6,
+      "y": 128,
+      "tail": "ul"
+     }
+    ]
+   },
+   {
+    "img": "assets/comic/p3.jpg",
+    "pts": [
+     [
+      65.5,
+      61.2
+     ],
+     [
+      96,
+      58.5
+     ],
+     [
+      96,
+      170
+     ],
+     [
+      53.5,
+      170
+     ]
+    ],
+    "fx": 0.66,
+    "fy": 0.5,
+    "say": [
+     {
+      "cap": "By morning, nothing was where it should be.",
+      "x": 58,
+      "y": 63,
+      "r": 1.5,
+      "w": 36
+     },
+     {
+      "text": "Is Liberty... in the PARK?!",
+      "x": 57,
+      "y": 135,
+      "tail": "ur",
+      "small": true
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "img": "assets/comic/p4.jpg",
+    "pts": [
+     [
+      4,
+      11
+     ],
+     [
+      58,
+      11
+     ],
+     [
+      50,
+      98
+     ],
+     [
+      4,
+      104
+     ]
+    ],
+    "fx": 0.42,
+    "fy": 0.5,
+    "say": [
+     {
+      "cap": "But one piece had stayed with me.",
+      "x": 6,
+      "y": 13.5,
+      "r": -2,
+      "w": 40
+     },
+     {
+      "text": "It’s... glowing?",
+      "x": 22,
+      "y": 80,
+      "tail": "ul",
+      "small": true
+     }
+    ]
+   },
+   {
+    "img": "assets/comic/p5.jpg",
+    "pts": [
+     [
+      61.5,
+      11
+     ],
+     [
+      96,
+      11
+     ],
+     [
+      96,
+      93
+     ],
+     [
+      53.5,
+      98.5
+     ]
+    ],
+    "fx": 0.48,
+    "fy": 0.42,
+    "say": [
+     {
+      "sfx": "CLICK!",
+      "x": 62,
+      "y": 26
+     },
+     {
+      "text": "It goes back!",
+      "x": 60,
+      "y": 72,
+      "tail": "dl",
+      "small": true
+     }
+    ]
+   },
+   {
+    "img": "assets/comic/p6.jpg",
+    "pts": [
+     [
+      4,
+      108
+     ],
+     [
+      96,
+      96.5
+     ],
+     [
+      96,
+      158
+     ],
+     [
+      4,
+      158
+     ]
+    ],
+    "fx": 0.6,
+    "fy": 0.02,
+    "say": [
+     {
+      "text": "Catch me if you can!",
+      "x": 30,
+      "y": 102,
+      "tail": "dr",
+      "witch": true,
+      "small": true
+     },
+     {
+      "text": "Paris, London, Tokyo... I’ll mend them all!",
+      "x": 6,
+      "y": 128,
+      "tail": "dr",
+      "w": 40
+     }
+    ]
+   }
+  ]
+ ]
+}

@@ -3,7 +3,7 @@
   "faces": {
     "T": {"name": "La Villette", "blurb": "A mirror-skinned sphere with a cinema inside, where the city's slaughterhouses once stood.", "ground": "water", "edge": "#3a9a3c", "image": "assets/cards/villette.jpg"},
     "F": {"name": "Canal Saint-Martin", "blurb": "Napoleon had this canal dug to bring fresh water into the city.", "ground": "water", "edge": "#c9b48e", "image": "assets/cards/canal.jpg"},
-    "B": {"name": "Allez les Bleus", "blurb": "France plays in blue with a rooster on the chest: in Latin, gallus is both a Gaul and a rooster.", "ground": "#4fc843", "edge": "#2f8f3f"},
+    "B": {"name": "Allez les Bleus", "blurb": "France plays in blue with a rooster on the chest: in Latin, gallus is both a Gaul and a rooster.", "ground": "#4fc843", "edge": "#2f8f3f", "image": "assets/cards/bleus.jpg"},
     "L": {"name": "Montmartre", "blurb": "The hill of painters and windmills. The Moulin Rouge has turned its red sails since 1889.", "ground": "#f29c80", "edge": "#c98772", "image": "assets/cards/montmartre.jpg"},
     "R": {"name": "Buttes-Chaumont", "blurb": "A park carved out of a quarry, with a temple on a cliff 50 metres above the lake.", "ground": "#4fc843", "edge": "#2f8f3f", "image": "assets/cards/chaumont.jpg"},
     "D": {"name": "Place de la Bastille", "blurb": "The fortress fell on 14 July 1789. A bronze column now marks the square.", "ground": "water", "edge": "#b9a892", "image": "assets/cards/bastille.jpg"}

@@ -1,12 +1,12 @@
 {
   "note": "Written by tools/city/london.py from the plan of the whole city. Edit the plan, not this file.",
   "faces": {
-    "T": {"name": "Big Ben & Parliament", "blurb": "Big Ben is the bell; the tower is the Elizabeth Tower. Its four dials have kept time over the Thames since 1859.", "ground": "water", "edge": "#b9aa8f"},
-    "F": {"name": "The South Bank", "blurb": "The London Eye was built for the year 2000 and meant to stand for five years. It turns so slowly that people step on and off while it moves.", "ground": "water", "edge": "#b9aa8f"},
-    "B": {"name": "Buckingham Palace", "blurb": "The guard changes in front of the palace most mornings; St James's Park has kept pelicans since 1664, a gift from a Russian ambassador.", "ground": "water", "edge": "#b9aa8f"},
-    "L": {"name": "Westminster Abbey", "blurb": "Every coronation since 1066 has been held in the Abbey, and sixteen royal weddings.", "ground": "water", "edge": "#b9aa8f"},
-    "R": {"name": "The Embankment", "blurb": "Cleopatra's Needle is 3,500 years old and came to London in 1878 in an iron cylinder towed by a ship; it was nearly lost in a storm in the Bay of Biscay.", "ground": "water", "edge": "#b9aa8f"},
-    "D": {"name": "Afternoon Tea", "blurb": "Afternoon tea is said to have begun in the 1840s with a duchess who grew hungry between lunch and a late dinner, and asked for tea and cake at four.", "ground": "#b9773f", "edge": "#8a5530"}
+    "T": {"name": "Big Ben & Parliament", "blurb": "Big Ben is the bell; the tower is the Elizabeth Tower. Its four dials have kept time over the Thames since 1859.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/ldn-bigben.jpg"},
+    "F": {"name": "The South Bank", "blurb": "The London Eye was built for the year 2000 and meant to stand for five years. It turns so slowly that people step on and off while it moves.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/ldn-southbank.jpg"},
+    "B": {"name": "Buckingham Palace", "blurb": "The guard changes in front of the palace most mornings; St James's Park has kept pelicans since 1664, a gift from a Russian ambassador.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/ldn-palace.jpg"},
+    "L": {"name": "Westminster Abbey", "blurb": "Every coronation since 1066 has been held in the Abbey, and sixteen royal weddings.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/ldn-abbey.jpg"},
+    "R": {"name": "The Embankment", "blurb": "Cleopatra's Needle is 3,500 years old and came to London in 1878 in an iron cylinder towed by a ship; it was nearly lost in a storm in the Bay of Biscay.", "ground": "water", "edge": "#b9aa8f", "image": "assets/cards/ldn-embankment.jpg"},
+    "D": {"name": "Afternoon Tea", "blurb": "Afternoon tea is said to have begun in the 1840s with a duchess who grew hungry between lunch and a late dinner, and asked for tea and cake at four.", "ground": "#b9773f", "edge": "#8a5530", "image": "assets/cards/ldn-tea.jpg"}
   },
   "scene": [
     {"kind": "land", "x": 0.0, "z": 0.0, "rotation": 0, "args": {"points": [[-1.0, 0.0], [0.0, 0.0], [0.0, -1.0], [-1.0, -1.0]], "color": "#efe4cf"}},

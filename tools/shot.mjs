@@ -17,6 +17,17 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, w
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+// 2026-12-08: do not run this. Every run starts Chrome with a new profile, and a Chrome that has
+// no saved answer checks whether the Windows account has an empty password by trying to log on
+// with one: a failed logon in the Security log (event 4625, caller chrome.exe) for each run.
+// Hundreds of stills on 2026-12-04 and 2026-12-07 locked the user's Windows account several
+// times. Take stills in the app's own Browser pane instead (docs/modelling.md). The switch below
+// is for a single checked trial of a fix, with the user's word, never for routine use.
+if (process.env.JIGSAW_ALLOW_CHROME !== 'yes-the-user-agreed') {
+  console.error('tools/shot.mjs is switched off: starting Chrome this way locked the Windows account (see the note at the top of the file). Use the Browser pane.');
+  process.exit(3);
+}
+
 const args = process.argv.slice(2);
 const opt = (name, fallback) => {
   const i = args.indexOf(name);

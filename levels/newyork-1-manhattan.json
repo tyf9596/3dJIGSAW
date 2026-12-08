@@ -1,0 +1,34 @@
+{
+  "order": 1,
+  "name": "New York",
+  "payload": {
+    "shape": "cube",
+    "title": "New York",
+    "slot": [
+      0,
+      0
+    ],
+    "seed": 11,
+    "waves": [
+      [
+        "T",
+        "F"
+      ],
+      [
+        "L",
+        "R"
+      ],
+      [
+        "B",
+        "D"
+      ]
+    ],
+    "mix": [
+      0,
+      0,
+      0
+    ],
+    "prompt": "Two faces at a time. Turn the cube!",
+    "sceneFile": "newyork-manhattan.scene.json"
+  }
+}
